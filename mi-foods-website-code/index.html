@@ -1,0 +1,3013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MI Foods — Kinetic Heritage Pantry | Cold-Pressed in Chennai</title>
+  <meta name="description" content="Small-batch cold-pressed gingelly oil, groundnut oil, stone-ground idli &amp; dosa batter, and signature podis from the house of Murugan Idli Shop, Chennai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Exact MI Foods Color Palette */
+      --bg-obsidian: #14110E;
+      --bg-obsidian-elev: #1C1814;
+      --bg-kora: #EFE7D6;
+      --bg-kora-deep: #E3D8C1;
+
+      --ink-cream: #F5EFE4;
+      --ink-cream-soft: #B8AFA1;
+      --ink-charcoal: #1A1612;
+      --ink-muted: #5C5347;
+
+      --accent-amber: #C98A2C;
+      --accent-amber-bright: #E4AB52;
+      --accent-amber-glow: rgba(201, 138, 44, 0.34);
+      --accent-terracotta: #9E3B24;
+
+      --rule-dark: rgba(245, 239, 228, 0.16);
+      --rule-light: rgba(26, 22, 18, 0.16);
+
+      --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --container-max: 1340px;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --ease-split: cubic-bezier(0.37, 0.01, 0.11, 0.99);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg-obsidian);
+      color: var(--ink-cream);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    button, a, input { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 1rem;
+      background: var(--ink-cream); color: var(--bg-obsidian);
+      padding: 0.65rem 1.1rem; font-size: 0.875rem; font-weight: 600;
+      z-index: 600; text-decoration: none; border-radius: 999px;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* =====================================================================
+       SCROLL PROGRESS RAIL & FLOATING GLASS HEADER (KEPT)
+    ===================================================================== */
+    .scroll-rail {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 500;
+      pointer-events: none;
+      background: rgba(245, 239, 228, 0.06);
+    }
+    .scroll-rail-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber), var(--accent-amber-bright));
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 2rem), 1240px);
+      z-index: 300;
+      background: rgba(20, 17, 14, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--rule-dark);
+      border-radius: 999px;
+      padding: 0.55rem 0.75rem 0.55rem 1.4rem;
+      transition: background-color 0.4s var(--ease-expo), border-color 0.4s var(--ease-expo), box-shadow 0.4s var(--ease-expo);
+    }
+    .site-header.is-light {
+      background: rgba(239, 231, 214, 0.86);
+      border-color: var(--rule-light);
+      box-shadow: 0 12px 34px rgba(20, 17, 14, 0.08);
+    }
+    .site-header.is-light .wordmark,
+    .site-header.is-light .nav-links a { color: var(--ink-charcoal); }
+    .site-header.is-light .nav-links a:hover { color: var(--accent-terracotta); }
+    .site-header.is-light .bag-trigger {
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      border-color: var(--bg-obsidian);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--ink-cream);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      transition: color 0.3s;
+    }
+    .wordmark-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 12px var(--accent-amber-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--ink-cream-soft);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding-block: 0.25rem;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1.5px;
+      background: var(--accent-amber);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.35s var(--ease-expo);
+    }
+    .nav-links a:hover { color: var(--ink-cream); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left center; }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--ink-cream);
+      color: var(--bg-obsidian);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-spring), background-color 0.25s, color 0.25s;
+    }
+    .bag-trigger:hover { transform: scale(1.04); background: var(--accent-amber); color: var(--bg-obsidian); }
+    .bag-trigger.is-bump { animation: bagBump 0.42s var(--ease-spring); }
+    @keyframes bagBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    /* =====================================================================
+       ACT 0: SPLIT-CRACK CURTAIN INTRO (KEPT UNTOUCHED)
+    ===================================================================== */
+    .split-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 450;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .split-intro.is-done { visibility: hidden; }
+    .split-half {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, #241C14 0%, #14110E 58%, #0B0907 100%);
+      will-change: transform;
+      transition: transform 1.95s var(--ease-split);
+    }
+    .split-half--left {
+      clip-path: polygon(0 0, 51% 0, 48.5% 14%, 52% 28%, 48% 44%, 51.5% 58%, 48.5% 74%, 51% 88%, 49.5% 100%, 0 100%);
+    }
+    .split-half--right {
+      clip-path: polygon(50.8% 0, 100% 0, 100% 100%, 49.3% 100%, 50.8% 88%, 48.3% 74%, 51.3% 58%, 47.8% 44%, 51.8% 28%, 48.3% 14%);
+    }
+    .split-intro.is-cracking .split-half--left { transform: translate3d(-12%, 0, 0) scale(1.04); }
+    .split-intro.is-cracking .split-half--right { transform: translate3d(12%, 0, 0) scale(1.04); }
+    .split-intro.is-open .split-half--left { transform: translate3d(-108%, 0, 0) scale(1.14); }
+    .split-intro.is-open .split-half--right { transform: translate3d(108%, 0, 0) scale(1.14); }
+
+    .intro-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      z-index: 4;
+      transition: opacity 0.45s var(--ease-expo), transform 0.65s var(--ease-split);
+    }
+    .split-intro.is-open .intro-center {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.4);
+    }
+    .intro-brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--ink-cream);
+      letter-spacing: 0.04em;
+    }
+    .intro-pill {
+      width: 190px;
+      height: 52px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 138, 44, 0.45);
+      background: linear-gradient(135deg, rgba(201, 138, 44, 0.18), rgba(158, 59, 36, 0.2));
+      padding: 5px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(201, 138, 44, 0.25);
+    }
+    .intro-pill-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber), var(--accent-amber-bright));
+      transition: width 1.35s var(--ease-expo);
+    }
+    .split-intro.is-loading .intro-pill-fill { width: 100%; }
+    .intro-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-cream-soft);
+    }
+
+    .crack-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .c-particle {
+      position: absolute;
+      top: 50%; left: 50%;
+      border-radius: 50% 40% 55% 45%;
+      background: radial-gradient(circle at 35% 35%, #F2C777, var(--accent-amber) 60%, #7C4413);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+    }
+    .split-intro.is-open .c-particle {
+      animation: particleBurst 1.85s var(--ease-split) forwards;
+    }
+    @keyframes particleBurst {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      28% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(var(--sc)); opacity: 0; }
+    }
+
+    /* =====================================================================
+       ACT 1: 4-PLANE DIMENSIONAL HERO (KEPT UNTOUCHED)
+    ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg-obsidian);
+      padding-top: 5.5rem;
+      padding-bottom: 3rem;
+    }
+    .hero-plane-bg {
+      position: absolute;
+      inset: -8%;
+      z-index: 1;
+      will-change: transform;
+    }
+    .hero-plane-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.68) contrast(1.06);
+    }
+    .hero-plane-atmo {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 52%, rgba(201, 138, 44, 0.16) 0%, rgba(20, 17, 14, 0.45) 55%, rgba(20, 17, 14, 0.92) 100%),
+        linear-gradient(to top, var(--bg-obsidian) 0%, transparent 32%);
+      pointer-events: none;
+    }
+    .hero-plane-type {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      transform: translateY(-10vh);
+      will-change: transform, opacity;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3.8rem, 11.5vw, 10.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink-cream);
+      text-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    }
+    .hero-title-line { display: block; will-change: transform; }
+    .hero-title-line em { font-style: italic; color: var(--accent-amber-bright); }
+
+    .hero-plane-subject {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(1.5rem, 6vh, 4.5rem);
+      transform: translateX(-50%);
+      width: clamp(270px, 31vw, 455px);
+      z-index: 5;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .hero-subject-inner {
+      position: relative;
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-contact-shadow {
+      position: absolute;
+      left: 8%; right: 6%; bottom: -8px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(10, 8, 6, 0.95) 0%, rgba(20, 17, 14, 0.65) 55%, transparent 78%);
+      filter: blur(8px);
+      z-index: 0;
+    }
+    .hero-subject-inner img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.72));
+    }
+
+    .hero-float-card {
+      position: absolute;
+      z-index: 6;
+      background: rgba(28, 24, 20, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201, 138, 44, 0.28);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      max-width: 260px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      will-change: transform;
+    }
+    .hero-float-card--left { left: clamp(1.25rem, 5vw, 4.5rem); bottom: clamp(6rem, 17vh, 11rem); }
+    .hero-float-card--right { right: clamp(1.25rem, 5vw, 4.5rem); bottom: clamp(7rem, 20vh, 13rem); }
+    .hero-float-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-amber-bright);
+      margin-bottom: 0.35rem;
+    }
+    .hero-float-kicker::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+    }
+    .hero-float-card p { margin: 0; font-size: 0.86rem; color: var(--ink-cream); line-height: 1.45; }
+
+    .hero-bottom-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: 1.75rem;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: var(--gutter);
+      gap: 1rem;
+    }
+    .hero-cta-group { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+    .btn-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--accent-amber);
+      color: var(--bg-obsidian);
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.6rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-spring), background-color 0.25s, box-shadow 0.3s;
+    }
+    .btn-amber:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: var(--accent-amber-bright);
+      box-shadow: 0 12px 30px var(--accent-amber-glow);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245, 239, 228, 0.08);
+      color: var(--ink-cream);
+      border: 1px solid var(--rule-dark);
+      border-radius: 999px;
+      padding: 0.82rem 1.35rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background-color 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .btn-ghost:hover {
+      background: rgba(245, 239, 228, 0.16);
+      border-color: var(--accent-amber);
+      transform: translateY(-1px);
+    }
+
+    /* MARQUEE RIBBON (KEPT) */
+    .marquee-band {
+      background: var(--bg-obsidian-elev);
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      padding-block: 1rem;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.25rem;
+      animation: marqueeRun 28s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marqueeRun {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item { font-family: var(--font-display); font-size: 1.45rem; color: var(--ink-cream); letter-spacing: 0.02em; }
+    .marquee-sep { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-amber); flex-shrink: 0; }
+
+    /* =====================================================================
+       SECTION 2 (FIXED UNCUT BOTTLE): 3D SCROLL-TILT BOTTLE & TELEMETRY
+    ===================================================================== */
+    .rotate-stage {
+      position: relative;
+      height: 235vh;
+      background: var(--bg-kora);
+      color: var(--ink-charcoal);
+    }
+    .rotate-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .rotate-bg-word {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: clamp(5.5rem, 18vw, 17rem);
+      line-height: 0.85;
+      white-space: nowrap;
+      color: rgba(158, 59, 36, 0.10);
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+    .rotate-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1fr;
+      align-items: center;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      width: 100%;
+    }
+    .rotate-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+      line-height: 0.98;
+      margin: 0 0 1rem;
+      color: var(--ink-charcoal);
+    }
+    .rotate-left p {
+      margin: 0 0 1.4rem;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 36ch;
+    }
+    .rotate-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .rotate-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .rotate-halo {
+      position: absolute;
+      width: min(370px, 75vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 138, 44, 0.24) 0%, rgba(201, 138, 44, 0.04) 55%, transparent 72%);
+      border: 1px dashed rgba(26, 22, 18, 0.14);
+      will-change: transform;
+    }
+    .rotate-bottle {
+      position: relative;
+      z-index: 2;
+      width: clamp(145px, 15vw, 220px);
+      filter: drop-shadow(0 30px 38px rgba(26, 22, 18, 0.28));
+      will-change: transform;
+    }
+    .rotate-floor-shadow {
+      width: 130px;
+      height: 18px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(26, 22, 18, 0.28) 0%, transparent 72%);
+      filter: blur(4px);
+    }
+
+    .spec-bars { display: flex; flex-direction: column; gap: 1.05rem; }
+    .spec-card {
+      background: rgba(255, 252, 245, 0.76);
+      border: 1px solid var(--rule-light);
+      border-radius: 16px;
+      padding: 1.05rem 1.2rem;
+      box-shadow: 0 10px 28px rgba(26, 22, 18, 0.05);
+    }
+    .spec-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      gap: 0.75rem;
+    }
+    .spec-val { font-family: var(--font-display); font-size: 2.15rem; line-height: 1; color: var(--ink-charcoal); }
+    .spec-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+    .spec-track { height: 7px; border-radius: 999px; background: rgba(26, 22, 18, 0.1); overflow: hidden; }
+    .spec-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber));
+      transition: width 0.16s linear;
+    }
+
+    /* =====================================================================
+       NEW SECTION 3: CODEGRID SPLIT-IMAGE 3D FLIPPING CARDS (SCROLLTRIGGER)
+       One panoramic chekku image splits into 3 cards and 3D flips on scroll!
+    ===================================================================== */
+    .split-flip-stage {
+      position: relative;
+      height: 280vh;
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+    }
+    .split-flip-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 4rem;
+    }
+    .split-flip-head {
+      text-align: center;
+      margin-bottom: 2rem;
+      transition: transform 0.3s ease;
+    }
+    .split-flip-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 0.98;
+      margin: 0 0 0.5rem;
+    }
+    .split-flip-head p {
+      margin: 0;
+      color: var(--ink-cream-soft);
+      font-size: 0.95rem;
+    }
+
+    .trio-perspective {
+      perspective: 1400px;
+      width: min(94vw, 1080px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .trio-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      gap: var(--trio-gap, 0px);
+      will-change: gap;
+    }
+    .flip-card {
+      position: relative;
+      aspect-ratio: 3 / 3.7;
+      transform-style: preserve-3d;
+      will-change: transform;
+      cursor: pointer;
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--trio-radius, 0px);
+      overflow: hidden;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+    }
+    /* Front slices form ONE seamless panoramic image when gap = 0 */
+    .flip-front {
+      background-image: url("assets/asset-01.webp");
+      background-size: 300% 100%;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(245, 239, 228, 0.08);
+    }
+    .flip-card[data-slice="0"] .flip-front { background-position: 0% 50%; }
+    .flip-card[data-slice="1"] .flip-front { background-position: 50% 50%; }
+    .flip-card[data-slice="2"] .flip-front { background-position: 100% 50%; }
+
+    .flip-front-tag {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      background: rgba(20, 17, 14, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 138, 44, 0.35);
+      color: var(--ink-cream);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: var(--tag-op, 0);
+    }
+
+    /* Back face revealed on 180deg Y-flip */
+    .flip-back {
+      transform: rotateY(180deg);
+      padding: clamp(1.5rem, 2.8vw, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-back--kora { background: var(--bg-kora); color: var(--ink-charcoal); }
+    .flip-back--amber { background: var(--accent-amber); color: var(--bg-obsidian); }
+    .flip-back--terracotta { background: var(--accent-terracotta); color: var(--ink-cream); }
+
+    .flip-back-num {
+      font-family: var(--font-display);
+      font-size: 3.1rem;
+      line-height: 0.9;
+      opacity: 0.85;
+    }
+    .flip-back h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+      line-height: 1.04;
+      margin: 0 0 0.7rem;
+    }
+    .flip-back p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+    .flip-back-foot {
+      padding-top: 1rem;
+      border-top: 1px solid currentColor;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    /* =====================================================================
+       NEW SECTION 4: JS MASTERY EXPANDING ARCH APERTURE MASK REVEAL
+    ===================================================================== */
+    .aperture-stage {
+      position: relative;
+      height: 360vh;
+      background: var(--bg-kora);
+      color: var(--ink-charcoal);
+    }
+    .aperture-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .aperture-media {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      clip-path: inset(20% 30% 20% 30% round 220px);
+      will-change: clip-path;
+    }
+    .aperture-media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      will-change: transform;
+    }
+    .aperture-media-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 17, 14, 0.82) 0%, rgba(20, 17, 14, 0.25) 55%, rgba(20, 17, 14, 0.35) 100%);
+    }
+    .aperture-split-words {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: clamp(1.5rem, 6vw, 6rem);
+      pointer-events: none;
+    }
+    .ap-word {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 9.5vw, 8.8rem);
+      line-height: 0.9;
+      color: var(--ink-charcoal);
+      will-change: transform, opacity;
+    }
+    .aperture-overlay-copy {
+      position: absolute;
+      bottom: clamp(2.5rem, 7vh, 5rem);
+      left: 50%;
+      transform: translateX(-50%) translateY(28px);
+      z-index: 4;
+      text-align: center;
+      color: var(--ink-cream);
+      max-width: 660px;
+      width: calc(100% - 2.5rem);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .aperture-overlay-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      line-height: 0.98;
+      margin: 0 0 0.75rem;
+    }
+    .aperture-overlay-copy p {
+      margin: 0;
+      color: var(--ink-cream-soft);
+      font-size: 1rem;
+    }
+
+    /* =====================================================================
+       NEW SECTION 5: HORIZONTAL SCROLL FILMSTRIP GALLERY (AWWWARDS)
+    ===================================================================== */
+    .filmstrip-stage {
+      position: relative;
+      height: 300vh;
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+    }
+    .filmstrip-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 3.5rem;
+    }
+    .filmstrip-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .filmstrip-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+      line-height: 0.98;
+      margin: 0;
+    }
+    .filmstrip-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .filmstrip-track-bar {
+      width: 160px;
+      height: 3px;
+      background: rgba(245, 239, 228, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .filmstrip-track-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent-amber);
+      transform-origin: left center;
+      transform: scaleX(0.1);
+      will-change: transform;
+    }
+    .filmstrip-counter {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent-amber-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filmstrip-rail {
+      display: flex;
+      gap: clamp(1.5rem, 3vw, 2.75rem);
+      padding-left: var(--gutter);
+      padding-right: 18vw;
+      will-change: transform;
+    }
+    .film-card {
+      flex: 0 0 clamp(300px, 34vw, 440px);
+      background: var(--bg-obsidian-elev);
+      border: 1px solid var(--rule-dark);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.3s, transform 0.4s var(--ease-expo);
+    }
+    .film-card:hover {
+      border-color: rgba(201, 138, 44, 0.55);
+      transform: translateY(-6px);
+    }
+    .film-media {
+      position: relative;
+      height: clamp(220px, 34vh, 300px);
+      overflow: hidden;
+      background: #0D0B09;
+    }
+    .film-media img {
+      width: 118%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .film-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: rgba(20, 17, 14, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--accent-amber-bright);
+      border: 1px solid rgba(201, 138, 44, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .film-body {
+      padding: 1.35rem 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .film-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .film-top-row h3 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      line-height: 1.02;
+      margin: 0;
+    }
+    .film-price {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--accent-amber-bright);
+    }
+    .film-body p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-cream-soft);
+      line-height: 1.48;
+    }
+    .film-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.4rem;
+    }
+    .size-group-dark {
+      display: inline-flex;
+      background: rgba(245, 239, 228, 0.07);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .size-btn-dark {
+      border: none;
+      background: transparent;
+      color: var(--ink-cream-soft);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s, color 0.25s;
+    }
+    .size-btn-dark[aria-pressed="true"] {
+      background: var(--ink-cream);
+      color: var(--bg-obsidian);
+    }
+    .film-add-btn {
+      background: var(--accent-amber);
+      color: var(--bg-obsidian);
+      border: none;
+      border-radius: 999px;
+      padding: 0.58rem 1.15rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), background-color 0.25s;
+    }
+    .film-add-btn:hover { background: var(--accent-amber-bright); transform: scale(1.04); }
+
+    /* =====================================================================
+       KEPT UNTOUCHED SECTION 6: FOUR KITCHEN RITUALS — FANNED 3D CARD DECK
+    ===================================================================== */
+    .fanned-section {
+      background: var(--bg-kora);
+      color: var(--ink-charcoal);
+      padding-block: clamp(5rem, 9vw, 8rem);
+      overflow: hidden;
+    }
+    .fanned-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    .fanned-deck {
+      position: relative;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fan-card {
+      position: absolute;
+      width: 215px;
+      height: 290px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid var(--ink-cream);
+      box-shadow: 0 24px 48px rgba(20, 17, 14, 0.22);
+      transform-origin: bottom center;
+      transition: transform 0.75s var(--ease-split), z-index 0.2s;
+      will-change: transform;
+      cursor: pointer;
+    }
+    .fan-card img { width: 100%; height: 100%; object-fit: cover; }
+    .fan-card-cap {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 0.65rem 0.85rem;
+      background: linear-gradient(to top, rgba(20, 17, 14, 0.9), transparent);
+      color: var(--ink-cream);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .fanned-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+      line-height: 1.02;
+      margin: 0 0 0.85rem;
+      color: var(--ink-charcoal);
+    }
+    .fanned-copy p {
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 40ch;
+      font-size: 1rem;
+    }
+
+    /* =====================================================================
+       NEW SECTION 7: MAGNETIC CURSOR-TRACKING EDITORIAL PANTRY INDEX
+       (OLIVIER LAROSE HOVER IMAGE TRAIL / FLOATING LOUPE)
+    ===================================================================== */
+    .index-section {
+      position: relative;
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      padding-block: clamp(5rem, 9vw, 8rem);
+      overflow: hidden;
+    }
+    .index-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .index-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      line-height: 0.98;
+      margin: 0;
+    }
+    .index-header p {
+      margin: 0;
+      color: var(--ink-cream-soft);
+      font-size: 0.92rem;
+    }
+
+    .index-list {
+      border-top: 1px solid var(--rule-dark);
+      position: relative;
+      z-index: 2;
+    }
+    .index-row {
+      display: grid;
+      grid-template-columns: 64px 1.3fr 1fr auto;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.6rem 0.75rem;
+      border-bottom: 1px solid var(--rule-dark);
+      cursor: pointer;
+      transition: background-color 0.3s, padding-inline 0.35s var(--ease-expo);
+    }
+    .index-row:hover {
+      background: rgba(201, 138, 44, 0.08);
+      padding-inline: 1.5rem;
+    }
+    .index-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--accent-amber-bright);
+    }
+    .index-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 2.9rem);
+      line-height: 1;
+      transition: transform 0.35s var(--ease-expo), color 0.25s;
+    }
+    .index-row:hover .index-name {
+      color: var(--accent-amber-bright);
+      transform: translateX(8px);
+    }
+    .index-spec {
+      font-size: 0.88rem;
+      color: var(--ink-cream-soft);
+    }
+    .index-quick-add {
+      background: transparent;
+      color: var(--ink-cream);
+      border: 1px solid var(--rule-dark);
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .index-quick-add:hover {
+      background: var(--accent-amber);
+      color: var(--bg-obsidian);
+      border-color: var(--accent-amber);
+    }
+
+    /* Floating Cursor-Following Photo Card */
+    .cursor-preview {
+      position: fixed;
+      top: 0; left: 0;
+      width: 220px;
+      height: 280px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--accent-amber);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 220;
+      opacity: 0;
+      transform: translate3d(-999px, -999px, 0) scale(0.84);
+      transition: opacity 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .cursor-preview.is-visible { opacity: 1; }
+    .cursor-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =====================================================================
+       NEW SECTION 8: STACKING STICKY PERSPECTIVE CHAPTERS
+       (NUTRITION LAB + FIRST PRESS VS REFINED SCRUBBER)
+    ===================================================================== */
+    .stack-section {
+      background: var(--bg-kora);
+      color: var(--ink-charcoal);
+      padding-block: clamp(4.5rem, 8vw, 7rem);
+    }
+    .stack-intro {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 3.5rem;
+    }
+    .stack-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+      line-height: 0.98;
+      margin: 0 0 0.75rem;
+    }
+    .stack-intro p { margin: 0; color: var(--ink-muted); }
+
+    .stack-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+    }
+    .stack-card {
+      position: sticky;
+      top: 5.75rem;
+      border-radius: 28px;
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      box-shadow: 0 30px 70px rgba(20, 17, 14, 0.16);
+      transform-origin: center top;
+      will-change: transform;
+      border: 1px solid rgba(26, 22, 18, 0.12);
+    }
+    .stack-card--1 { background: var(--bg-obsidian); color: var(--ink-cream); top: 5.4rem; }
+    .stack-card--2 { background: var(--bg-kora-deep); color: var(--ink-charcoal); top: 6.4rem; }
+    .stack-card--3 { background: #FAF5EA; color: var(--ink-charcoal); top: 7.4rem; }
+
+    .stack-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .stack-card-head h3 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      line-height: 1;
+      margin: 0;
+    }
+    .stack-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .metric-box {
+      padding: 1.25rem 1.35rem;
+      border-radius: 18px;
+      border: 1px solid currentColor;
+      border-color: rgba(245, 239, 228, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .stack-card--2 .metric-box {
+      border-color: rgba(26, 22, 18, 0.14);
+      background: rgba(255, 252, 245, 0.55);
+    }
+    .metric-big {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .metric-sub {
+      font-size: 0.82rem;
+      opacity: 0.78;
+    }
+
+    /* Compare Slider inside Stack Card 3 */
+    .compare-stage {
+      --split: 50%;
+      position: relative;
+      width: 100%;
+      height: clamp(290px, 46vh, 430px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(26, 22, 18, 0.16);
+      user-select: none;
+    }
+    .compare-layer { position: absolute; inset: 0; }
+    .compare-layer img { width: 100%; height: 100%; object-fit: cover; }
+    .compare-layer--chekku { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+    .compare-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 17, 14, 0.84) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .compare-label {
+      position: absolute;
+      bottom: 1.2rem;
+      z-index: 4;
+      color: var(--ink-cream);
+      max-width: 44%;
+      pointer-events: none;
+    }
+    .compare-label--left { left: 1.35rem; }
+    .compare-label--right { right: 1.35rem; text-align: right; }
+    .compare-label strong { display: block; font-family: var(--font-display); font-size: 1.55rem; line-height: 1.05; }
+    .compare-label span { font-size: 0.82rem; color: var(--ink-cream-soft); }
+    .compare-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--split);
+      width: 2px;
+      background: var(--accent-amber-bright);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%; left: var(--split);
+      transform: translate(-50%, -50%);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--bg-obsidian);
+      color: var(--accent-amber-bright);
+      border: 2px solid var(--accent-amber-bright);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      z-index: 6;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 7;
+      margin: 0;
+    }
+
+    /* =====================================================================
+       NEW SECTION 9: KINETIC WORD-SCRUB MANIFESTO + RISING FOOTER
+    ===================================================================== */
+    .manifesto-section {
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      padding-block: clamp(5rem, 10vw, 8.5rem);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .manifesto-text {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.8vw, 4.2rem);
+      line-height: 1.15;
+      max-width: 24ch;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .scrub-word {
+      display: inline-block;
+      margin-right: 0.22em;
+      opacity: 0.2;
+      transition: opacity 0.28s ease, color 0.28s ease;
+    }
+    .scrub-word.is-lit { opacity: 1; }
+    .scrub-word.is-lit.is-gold { color: var(--accent-amber-bright); font-style: italic; }
+
+    .site-footer {
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      padding-top: 3.5rem;
+      padding-bottom: 2.5rem;
+      overflow: hidden;
+    }
+    .footer-meta-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2rem;
+    }
+    .footer-col h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber-bright);
+      margin: 0 0 0.85rem;
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col a, .footer-col li { color: var(--ink-cream-soft); text-decoration: none; font-size: 0.92rem; transition: color 0.25s; }
+    .footer-col a:hover { color: var(--ink-cream); }
+
+    .footer-giant {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 18vw, 16rem);
+      line-height: 0.84;
+      text-align: center;
+      color: var(--ink-cream);
+      letter-spacing: -0.02em;
+      padding-block: 1rem 1.5rem;
+      will-change: transform, opacity;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--rule-dark);
+      padding-top: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--ink-cream-soft);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* =====================================================================
+       PANTRY BAG DRAWER & TOAST
+    ===================================================================== */
+    .bag-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 520;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .bag-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(420px, 94vw);
+      background: var(--bg-kora);
+      color: var(--ink-charcoal);
+      z-index: 540;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(102%);
+      transition: transform 0.5s var(--ease-expo);
+      box-shadow: -24px 0 60px rgba(0, 0, 0, 0.35);
+    }
+    .bag-drawer.open { transform: translateX(0); }
+
+    .bag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 1.6rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .bag-head h2 { font-family: var(--font-display); font-size: 1.9rem; margin: 0; }
+    .bag-close {
+      background: transparent;
+      border: 1px solid var(--rule-light);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--ink-charcoal);
+    }
+    .bag-items { flex: 1; overflow-y: auto; padding: 1.25rem 1.6rem; display: flex; flex-direction: column; gap: 1rem; }
+    .bag-empty { color: var(--ink-muted); text-align: center; margin-top: 3rem; }
+    .bag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .bag-row-title { font-weight: 600; font-size: 0.95rem; }
+    .bag-row-meta { font-size: 0.8rem; color: var(--ink-muted); }
+    .qty-controls { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--bg-kora-deep); border-radius: 999px; padding: 0.25rem 0.5rem; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--bg-obsidian); color: var(--ink-cream); cursor: pointer; font-weight: 700; }
+    .bag-foot { padding: 1.35rem 1.6rem 1.6rem; border-top: 1px solid var(--rule-light); background: var(--bg-kora-deep); }
+    .bag-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; }
+    .btn-checkout {
+      width: 100%;
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.25s;
+    }
+    .btn-checkout:hover:not(:disabled) { background: var(--accent-terracotta); }
+    .btn-checkout:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translate(-50%, 160%);
+      opacity: 0;
+      visibility: hidden;
+      background: var(--bg-obsidian);
+      color: var(--ink-cream);
+      border: 1px solid var(--accent-amber);
+      border-radius: 999px;
+      padding: 0.7rem 1.35rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      z-index: 600;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: transform 0.45s var(--ease-spring), opacity 0.3s ease, visibility 0.3s;
+      pointer-events: none;
+    }
+    .toast.is-shown { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--ease-expo), transform 0.85s var(--ease-expo);
+    }
+    [data-reveal].is-in { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================================
+       RESPONSIVE ART DIRECTION
+    ===================================================================== */
+    @media (max-width: 1024px) {
+      .rotate-grid, .fanned-wrap { grid-template-columns: 1fr; text-align: center; gap: 1.75rem; }
+      .rotate-left p, .fanned-copy p { margin-inline: auto; }
+      .rotate-stage { height: auto; padding-block: 4.5rem; }
+      .rotate-sticky { position: relative; height: auto; }
+      .hero-float-card, .cursor-preview { display: none !important; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .index-row { grid-template-columns: 44px 1fr auto; }
+      .index-spec { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero-plane-type { transform: translateY(-16vh); }
+      .hero-plane-subject { width: min(72vw, 290px); bottom: 5.5rem; }
+      .hero-bottom-bar { justify-content: center; }
+      .split-flip-stage { height: auto; padding-block: 4.5rem; }
+      .split-flip-sticky { position: relative; height: auto; padding-top: 0; }
+      .trio-row { grid-template-columns: 1fr; gap: 1.25rem !important; }
+      .flip-card { aspect-ratio: auto; min-height: 280px; }
+      .flip-front { display: none; }
+      .flip-back { position: relative; transform: none; border-radius: 20px; }
+      .fanned-deck { height: 290px; }
+      .fan-card { width: 165px; height: 225px; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .footer-meta-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .split-intro { display: none !important; }
+      .marquee-track, .hero-subject-inner { animation: none !important; }
+      [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .scrub-word { opacity: 1 !important; }
+    }
+  
+    /* === BESPOKE ARCHITECTURAL OVERRIDES (ZERO GENERIC AI PILLS / DOTS) === */
+    .site-header {
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      transform: none !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+      border: none !important;
+      border-bottom: 1px solid var(--rule-dark) !important;
+      padding: 0 !important;
+      background: rgba(20, 17, 14, 0.72) !important;
+    }
+    .site-header.is-light {
+      background: rgba(239, 231, 214, 0.88) !important;
+      border-bottom: 1px solid var(--rule-light) !important;
+      box-shadow: none !important;
+    }
+    .site-header .nav-inner {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: 0 var(--gutter);
+      height: 4.5rem;
+    }
+    .wordmark {
+      gap: 0.7rem !important;
+      letter-spacing: 0.04em !important;
+    }
+    .wordmark-seal {
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .wordmark-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .wordmark-main {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+    }
+    .wordmark-sub {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.62;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      gap: 2rem !important;
+    }
+    .nav-links a {
+      font-size: 0.78rem !important;
+      letter-spacing: 0.11em !important;
+      text-transform: uppercase !important;
+      font-weight: 600 !important;
+    }
+
+    /* Architectural Bag Button (replaces generic pill Bag ( 0 )) */
+    .bag-trigger {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px !important;
+      background: transparent !important;
+      color: var(--ink-cream) !important;
+      border: 1px solid rgba(245, 239, 228, 0.28) !important;
+      padding: 0.45rem 0.55rem 0.45rem 0.9rem !important;
+      gap: 0.65rem !important;
+      font-size: 0.74rem !important;
+      letter-spacing: 0.14em !important;
+      text-transform: uppercase !important;
+      font-weight: 600 !important;
+      transition: border-color 0.3s, color 0.3s, transform 0.25s var(--ease-expo) !important;
+    }
+    .bag-trigger:hover {
+      border-color: var(--accent-amber) !important;
+      color: var(--accent-amber-bright) !important;
+      background: rgba(201, 138, 44, 0.08) !important;
+      transform: translateY(-1px) !important;
+    }
+    .site-header.is-light .bag-trigger {
+      background: transparent !important;
+      color: var(--ink-charcoal) !important;
+      border-color: rgba(26, 22, 18, 0.28) !important;
+    }
+    .site-header.is-light .bag-trigger:hover {
+      border-color: var(--accent-terracotta) !important;
+      color: var(--accent-terracotta) !important;
+      background: rgba(158, 59, 36, 0.06) !important;
+    }
+    .bag-badge-sq {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 24px;
+      padding-inline: 5px;
+      background: var(--accent-amber);
+      color: var(--bg-obsidian);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      border-radius: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Architectural Hero Floating Cards (no glowing dot, sharp corners + brass corner ticks) */
+    .hero-float-card {
+      border-radius: 2px !important;
+      border: 1px solid rgba(245, 239, 228, 0.16) !important;
+      background: rgba(20, 17, 14, 0.72) !important;
+      padding: 1.05rem 1.25rem !important;
+    }
+    .hero-float-card::before,
+    .hero-float-card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--accent-amber);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .hero-float-card::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+    .hero-float-card::after { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+    .hero-float-kicker::before { display: none !important; }
+    .hero-float-kicker {
+      display: block !important;
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.5rem !important;
+      border-bottom: 1px solid rgba(245, 239, 228, 0.12);
+      letter-spacing: 0.16em !important;
+    }
+
+    /* Architectural Curtain-Wipe Buttons (replace generic rounded pills) */
+    .btn-amber, .btn-ghost, .film-add-btn, .index-quick-add, .btn-checkout {
+      border-radius: 2px !important;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem !important;
+    }
+    .btn-amber::before, .btn-ghost::before, .film-add-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ink-cream);
+      transform: translateY(102%);
+      transition: transform 0.42s var(--ease-expo);
+      z-index: -1;
+    }
+    .btn-amber:hover::before, .film-add-btn:hover::before {
+      transform: translateY(0);
+    }
+    .btn-amber:hover, .film-add-btn:hover {
+      color: var(--bg-obsidian) !important;
+      background: var(--accent-amber) !important;
+    }
+    .btn-ghost::before {
+      background: var(--accent-amber);
+    }
+    .btn-ghost:hover::before {
+      transform: translateY(0);
+    }
+    .btn-ghost:hover {
+      color: var(--bg-obsidian) !important;
+      border-color: var(--accent-amber) !important;
+    }
+
+    .rotate-pill-tag {
+      border-radius: 2px !important;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.72rem !important;
+    }
+
+    /* Subtle Film-Grain Texture Overlay for Editorial Tactility */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 490;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(245, 239, 228, 0.8) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    /* Specular 3D Tilt Glint Layer on Cards */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .tilt-glint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(228, 171, 82, 0.22), transparent 65%);
+      z-index: 4;
+    }
+    .tilt-card:hover .tilt-glint { opacity: 1; }
+
+    /* Masked Hero Entrance after Split Curtain Opens */
+    .hero-mask-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+    }
+    .hero-title-line {
+      transition: transform 0.9s var(--ease-expo);
+    }
+
+    /* Bespoke Editorial Cursor Ring (Desktop fine pointers only) */
+    .custom-cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 34px; height: 34px;
+      border: 1px solid rgba(201, 138, 44, 0.65);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 590;
+      display: grid;
+      place-items: center;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 0.28s var(--ease-expo), height 0.28s var(--ease-expo), background-color 0.28s, border-color 0.28s;
+      mix-blend-mode: difference;
+    }
+    .custom-cursor-label {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-cream);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .custom-cursor.is-hover {
+      width: 54px; height: 54px;
+      background: rgba(201, 138, 44, 0.16);
+      border-color: var(--accent-amber-bright);
+    }
+    .custom-cursor.has-label {
+      width: 72px; height: 72px;
+      background: rgba(20, 17, 14, 0.88);
+      border-color: var(--accent-amber-bright);
+      mix-blend-mode: normal;
+    }
+    .custom-cursor.has-label .custom-cursor-label { opacity: 1; }
+
+    @media (hover: none), (pointer: coarse), (max-width: 1024px) {
+      .custom-cursor { display: none !important; }
+    }
+  </style>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-fill" id="scrollRailFill"></div>
+  </div>
+
+  <!-- ACT 0: SPLIT-CRACK CURTAIN INTRO (KEPT) -->
+  <div class="split-intro" id="splitIntro" aria-hidden="true">
+    <div class="split-half split-half--left"></div>
+    <div class="split-half split-half--right"></div>
+    <div class="intro-center">
+      <div class="intro-brand">MI Foods</div>
+      <div class="intro-pill"><div class="intro-pill-fill"></div></div>
+      <div class="intro-sub">Cold-Pressed in Chennai</div>
+    </div>
+    <div class="crack-particles" id="crackParticles"></div>
+  </div>
+
+  <!-- FLOATING GLASS NAVIGATION -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="MI Foods Home">
+        <span class="wordmark-seal" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <rect x="1.5" y="1.5" width="29" height="29" stroke="#C98A2C" stroke-width="1.2"/>
+            <rect x="4.5" y="4.5" width="23" height="23" stroke="currentColor" stroke-opacity="0.32" stroke-width="0.8"/>
+            <text x="16" y="20.5" text-anchor="middle" fill="currentColor" font-family="Instrument Serif, Georgia, serif" font-size="13.5" letter-spacing="0.5">MI</text>
+          </svg>
+        </span>
+        <span class="wordmark-text">
+          <span class="wordmark-main">MI Foods</span>
+          <span class="wordmark-sub">Chennai · Heritage Pantry</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#first-press">First Press</a>
+        <a href="#split-craft">3D Craft</a>
+        <a href="#stone-portal">Attukal</a>
+        <a href="#filmstrip">Pantry Reel</a>
+        <a href="#rituals">Rituals</a>
+        <a href="#lab-stack">Lab Deck</a>
+      </nav>
+      <button class="bag-trigger magnetic-el" type="button" id="openBagBtn" aria-haspopup="dialog" aria-controls="bagDrawer">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 8h12l1 13H5L6 8z"/>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>Bag</span>
+        <span class="bag-badge-sq" id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ACT 1: 4-PLANE DIMENSIONAL HERO (KEPT) -->
+    <section class="hero" id="top">
+      <div class="hero-plane-bg" id="heroBg">
+        <img src="assets/asset-02.webp" alt="" aria-hidden="true" />
+      </div>
+      <div class="hero-plane-atmo" aria-hidden="true"></div>
+
+      <div class="wrap hero-plane-type" id="heroType">
+        <h1 class="hero-title">
+          <span class="hero-title-line" id="heroLine1">Cold-pressed</span>
+          <span class="hero-title-line" id="heroLine2">in <em>Chennai.</em></span>
+        </h1>
+      </div>
+
+      <div class="hero-plane-subject" id="heroSubject">
+        <div class="hero-subject-inner">
+          <div class="hero-contact-shadow" aria-hidden="true"></div>
+          <img src="assets/asset-03.webp" alt="Amber glass bottle of MI cold-pressed gingelly oil beside a stoneware bowl of freshly ground idli batter" />
+        </div>
+      </div>
+
+      <div class="hero-float-card hero-float-card--left" id="heroCardLeft">
+        <span class="hero-float-kicker">01 / Wooden Chekku</span>
+        <p>82.52g unsaturated fats per 100g. Ambient cold-press, zero argemone oil.</p>
+      </div>
+
+      <div class="hero-float-card hero-float-card--right" id="heroCardRight">
+        <span class="hero-float-kicker">02 / Murugan Idli Shop</span>
+        <p>Small-batch oils, daily granite-ground batter, and signature Chennai podis.</p>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="hero-cta-group">
+          <a class="btn-amber magnetic-el" href="#filmstrip">Explore Pantry</a>
+          <a class="btn-ghost magnetic-el" href="#lab-stack">Compare Chekku</a>
+        </div>
+        <button class="btn-ghost magnetic-el" type="button" id="replayIntroBtn">Replay Reveal</button>
+      </div>
+    </section>
+
+    <!-- MARQUEE RIBBON (KEPT) -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Wooden Chekku Extraction</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Granite-Ground Daily</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Zero Argemone Oil</span><span class="marquee-sep"></span>
+        <span class="marquee-item">House of Murugan Idli Shop</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Small-Batch Chennai</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Wooden Chekku Extraction</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Granite-Ground Daily</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Zero Argemone Oil</span><span class="marquee-sep"></span>
+        <span class="marquee-item">House of Murugan Idli Shop</span><span class="marquee-sep"></span>
+        <span class="marquee-item">Small-Batch Chennai</span><span class="marquee-sep"></span>
+      </div>
+    </div>
+
+    <!-- SECTION 2 (FIXED UNCUT BOTTLE): SCROLL-ROTATING BOTTLE + TELEMETRY -->
+    <section class="rotate-stage" id="first-press" aria-label="Cold-pressed gingelly oil specifications">
+      <div class="rotate-sticky">
+        <div class="rotate-bg-word" id="rotateBgWord">FIRST PRESS</div>
+        <div class="wrap rotate-grid">
+          <div class="rotate-left">
+            <h2>Slow wood.<br />Full aroma.</h2>
+            <p>Whole sesame seeds pressed at ambient temperature in traditional wooden chekku mills. Unbleached, unrefined, and lab-verified in Chennai.</p>
+            <span class="rotate-pill-tag">0g Trans Fat · 0mg Cholesterol</span>
+          </div>
+
+          <div class="rotate-center">
+            <div class="rotate-halo" id="rotateHalo" aria-hidden="true"></div>
+            <img class="rotate-bottle" id="rotateBottle" src="assets/asset-04.webp" alt="Complete intact MI Cold-Pressed Gingelly Oil amber glass bottle" />
+            <div class="rotate-floor-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div class="spec-bars">
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <span class="spec-val">82.52g</span>
+                <span class="spec-label">Unsaturated Fats<br />per 100g</span>
+              </div>
+              <div class="spec-track"><div class="spec-fill" data-spec-bar="82.52"></div></div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <span class="spec-val">41.95g</span>
+                <span class="spec-label">Monounsaturated<br />MUFA</span>
+              </div>
+              <div class="spec-track"><div class="spec-fill" data-spec-bar="41.95"></div></div>
+            </div>
+            <div class="spec-card">
+              <div class="spec-card-head">
+                <span class="spec-val">40.57g</span>
+                <span class="spec-label">Polyunsaturated<br />PUFA</span>
+              </div>
+              <div class="spec-track"><div class="spec-fill" data-spec-bar="40.57"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 3: CODEGRID SPLIT-IMAGE 3D FLIPPING CARDS -->
+    <section class="split-flip-stage" id="split-craft" aria-labelledby="split-craft-heading">
+      <div class="split-flip-sticky">
+        <div class="wrap split-flip-head">
+          <h2 id="split-craft-heading">One press. Three pillars.</h2>
+          <p>Scroll as the wooden chekku splits into three 3D cards—or click any card to flip.</p>
+        </div>
+
+        <div class="trio-perspective">
+          <div class="trio-row" id="trioRow">
+            <div class="flip-card" data-slice="0" tabindex="0" role="button" aria-label="Flip Wooden Press card">
+              <div class="flip-face flip-front">
+                <span class="flip-front-tag">01 · Chekku</span>
+              </div>
+              <div class="flip-face flip-back flip-back--kora">
+                <span class="flip-back-num">01</span>
+                <div>
+                  <h3>Wooden Chekku</h3>
+                  <p>Selected sesame seeds and groundnuts pressed slowly at ambient temperature—retaining natural sesamol and unbleached golden aroma.</p>
+                </div>
+                <div class="flip-back-foot">899.4 kCal · Free from Argemone</div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-slice="1" tabindex="0" role="button" aria-label="Flip Granite Attukal card">
+              <div class="flip-face flip-front">
+                <span class="flip-front-tag">02 · Attukal</span>
+              </div>
+              <div class="flip-face flip-back flip-back--amber">
+                <span class="flip-back-num">02</span>
+                <div>
+                  <h3>Granite-Ground</h3>
+                  <p>Rice, urad dhal, fenugreek, and iodized salt wet-ground on black granite every morning and naturally fermented for airy idlis.</p>
+                </div>
+                <div class="flip-back-foot">4.5g Protein · 18mg Calcium</div>
+              </div>
+            </div>
+
+            <div class="flip-card" data-slice="2" tabindex="0" role="button" aria-label="Flip Murugan Idli Heritage card">
+              <div class="flip-face flip-front">
+                <span class="flip-front-tag">03 · Heritage</span>
+              </div>
+              <div class="flip-face flip-back flip-back--terracotta">
+                <span class="flip-back-num">03</span>
+                <div>
+                  <h3>Murugan Idli Craft</h3>
+                  <p>The iconic roasted lentil and Madurai chilli podis from Murugan Idli Shop, unified with cold-pressed oils in small Chennai batches.</p>
+                </div>
+                <div class="flip-back-foot">Small-Batch Chennai Dispatch</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 4: JS MASTERY EXPANDING ARCH APERTURE MASK REVEAL -->
+    <section class="aperture-stage" id="stone-portal" aria-labelledby="aperture-heading">
+      <div class="aperture-sticky">
+        <div class="aperture-media" id="apertureMedia">
+          <img id="apertureImg" src="assets/asset-05.webp" alt="Granite stone attukal grinding fresh idli and dosa batter" />
+          <div class="aperture-media-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="aperture-split-words" aria-hidden="true">
+          <span class="ap-word" id="apLeft">STONE</span>
+          <span class="ap-word" id="apRight">GROUND</span>
+        </div>
+
+        <div class="aperture-overlay-copy" id="apertureCopy">
+          <h2 id="aperture-heading">Wet-ground before dawn.</h2>
+          <p>Zero soda. Zero preservatives. Just Ponni rice, urad dhal, fenugreek, and iodized salt—naturally fermented in Chennai for crisp dosas and pillowy idlis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 5: HORIZONTAL SCROLL FILMSTRIP GALLERY (AWWWARDS) -->
+    <section class="filmstrip-stage" id="filmstrip" aria-labelledby="filmstrip-heading">
+      <div class="filmstrip-sticky">
+        <div class="wrap filmstrip-header">
+          <h2 id="filmstrip-heading">The Pantry Reel</h2>
+          <div class="filmstrip-progress-wrap">
+            <div class="filmstrip-track-bar"><div class="filmstrip-track-fill" id="filmTrackFill"></div></div>
+            <span class="filmstrip-counter" id="filmCounter">01 / 04</span>
+          </div>
+        </div>
+
+        <div class="filmstrip-rail" id="filmRail">
+          <article class="film-card" data-film-id="gingelly">
+            <div class="film-media">
+              <img src="assets/asset-06.webp" alt="MI Cold-Pressed Gingelly Oil" />
+              <span class="film-badge">Wooden Chekku</span>
+            </div>
+            <div class="film-body">
+              <div>
+                <div class="film-top-row">
+                  <h3>Gingelly Oil</h3>
+                  <span class="film-price" data-fprice>₹240</span>
+                </div>
+                <p>Ambient cold-pressed sesame oil for tempering, kuzhambu, pickles, and podi rice. Free from argemone oil.</p>
+              </div>
+              <div class="film-controls">
+                <div class="size-group-dark" role="group" aria-label="Gingelly Oil size">
+                  <button type="button" class="size-btn-dark" data-fsize="500ml" data-fval="240" aria-pressed="true">500ml</button>
+                  <button type="button" class="size-btn-dark" data-fsize="1L" data-fval="460" aria-pressed="false">1L</button>
+                </div>
+                <button type="button" class="film-add-btn">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-card" data-film-id="groundnut">
+            <div class="film-media">
+              <img src="assets/asset-07.webp" alt="MI Cold-Pressed Groundnut Oil" />
+              <span class="film-badge">High Smoke Point</span>
+            </div>
+            <div class="film-body">
+              <div>
+                <div class="film-top-row">
+                  <h3>Groundnut Oil</h3>
+                  <span class="film-price" data-fprice>₹190</span>
+                </div>
+                <p>Cold-pressed from selected whole peanuts with a clean, naturally high smoke point for daily South Indian cooking.</p>
+              </div>
+              <div class="film-controls">
+                <div class="size-group-dark" role="group" aria-label="Groundnut Oil size">
+                  <button type="button" class="size-btn-dark" data-fsize="500ml" data-fval="190" aria-pressed="true">500ml</button>
+                  <button type="button" class="size-btn-dark" data-fsize="1L" data-fval="370" aria-pressed="false">1L</button>
+                </div>
+                <button type="button" class="film-add-btn">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-card" data-film-id="batter">
+            <div class="film-media">
+              <img src="assets/asset-08.webp" alt="MI Stone-Ground Idli and Dosa Batter" />
+              <span class="film-badge">Granite-Ground</span>
+            </div>
+            <div class="film-body">
+              <div>
+                <div class="film-top-row">
+                  <h3>Idli &amp; Dosa Batter</h3>
+                  <span class="film-price" data-fprice>₹75</span>
+                </div>
+                <p>Rice, urad dhal, fenugreek, and iodized salt—naturally fermented daily. 4.5g protein &amp; 18mg calcium per 100g.</p>
+              </div>
+              <div class="film-controls">
+                <div class="size-group-dark" role="group" aria-label="Batter size">
+                  <button type="button" class="size-btn-dark" data-fsize="1kg" data-fval="75" aria-pressed="true">1kg</button>
+                  <button type="button" class="size-btn-dark" data-fsize="2kg" data-fval="140" aria-pressed="false">2kg</button>
+                </div>
+                <button type="button" class="film-add-btn">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="film-card" data-film-id="podi">
+            <div class="film-media">
+              <img src="assets/asset-09.webp" alt="MI Signature Idli Podi" />
+              <span class="film-badge">Murugan Idli Recipe</span>
+            </div>
+            <div class="film-body">
+              <div>
+                <div class="film-top-row">
+                  <h3>Signature Idli Podi</h3>
+                  <span class="film-price" data-fprice>₹140</span>
+                </div>
+                <p>Slow-roasted lentils and Madurai chillies from the kitchens of Murugan Idli Shop—crafted to pair with warm gingelly oil.</p>
+              </div>
+              <div class="film-controls">
+                <div class="size-group-dark" role="group" aria-label="Idli Podi size">
+                  <button type="button" class="size-btn-dark" data-fsize="200g" data-fval="140" aria-pressed="true">200g</button>
+                  <button type="button" class="size-btn-dark" data-fsize="500g" data-fval="320" aria-pressed="false">500g</button>
+                </div>
+                <button type="button" class="film-add-btn">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEPT UNTOUCHED SECTION 6: FOUR KITCHEN RITUALS — FANNED 3D CARD DECK -->
+    <section class="fanned-section" id="rituals" aria-labelledby="rituals-heading">
+      <div class="wrap">
+        <div class="fanned-wrap" id="fannedWrap">
+          <div class="fanned-deck" id="fannedDeck">
+            <div class="fan-card" data-fan="0">
+              <img src="assets/asset-01.webp" alt="Traditional wooden chekku press" />
+              <div class="fan-card-cap">Wooden Chekku</div>
+            </div>
+            <div class="fan-card" data-fan="1">
+              <img src="assets/asset-05.webp" alt="Granite stone wet grinding" />
+              <div class="fan-card-cap">Granite Attukal</div>
+            </div>
+            <div class="fan-card" data-fan="2">
+              <img src="assets/asset-06.webp" alt="MI Gingelly Oil bottle" />
+              <div class="fan-card-cap">Gingelly Oil</div>
+            </div>
+            <div class="fan-card" data-fan="3">
+              <img src="assets/asset-09.webp" alt="MI Signature Idli Podi" />
+              <div class="fan-card-cap">Signature Podi</div>
+            </div>
+          </div>
+
+          <div class="fanned-copy" data-reveal>
+            <h2 id="rituals-heading">Four kitchen rituals, one unified bag.</h2>
+            <p>Previously split across separate storefronts, every cold-pressed oil, daily stone-ground batter tub, and Murugan Idli Shop podi now ships together straight from Chennai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 7: MAGNETIC CURSOR-TRACKING EDITORIAL PANTRY INDEX -->
+    <section class="index-section" id="quick-order" aria-labelledby="index-heading">
+      <div class="wrap">
+        <div class="index-header" data-reveal>
+          <h2 id="index-heading">Quick Pantry Index</h2>
+          <p>Hover any row to preview in motion, or tap to add straight to your bag.</p>
+        </div>
+
+        <div class="index-list" id="indexList">
+          <div class="index-row" data-preview-img="assets/asset-06.webp">
+            <span class="index-num">01</span>
+            <span class="index-name">Gingelly Oil</span>
+            <span class="index-spec">500ml · ₹240 · 899.4 kCal / 100g</span>
+            <button type="button" class="index-quick-add" data-qadd="gingelly:Gingelly Oil:500ml:240">+ Add ₹240</button>
+          </div>
+          <div class="index-row" data-preview-img="assets/asset-07.webp">
+            <span class="index-num">02</span>
+            <span class="index-name">Groundnut Oil</span>
+            <span class="index-spec">500ml · ₹190 · High Smoke Point</span>
+            <button type="button" class="index-quick-add" data-qadd="groundnut:Groundnut Oil:500ml:190">+ Add ₹190</button>
+          </div>
+          <div class="index-row" data-preview-img="assets/asset-08.webp">
+            <span class="index-num">03</span>
+            <span class="index-name">Idli &amp; Dosa Batter</span>
+            <span class="index-spec">1kg · ₹75 · 4.5g Protein / 100g</span>
+            <button type="button" class="index-quick-add" data-qadd="batter:Idli & Dosa Batter:1kg:75">+ Add ₹75</button>
+          </div>
+          <div class="index-row" data-preview-img="assets/asset-09.webp">
+            <span class="index-num">04</span>
+            <span class="index-name">Signature Idli Podi</span>
+            <span class="index-spec">200g · ₹140 · Murugan Idli Recipe</span>
+            <button type="button" class="index-quick-add" data-qadd="podi:Signature Idli Podi:200g:140">+ Add ₹140</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cursor-preview" id="cursorPreview" aria-hidden="true">
+        <img id="cursorPreviewImg" src="assets/asset-06.webp" alt="" />
+      </div>
+    </section>
+
+    <!-- NEW SECTION 8: STACKING STICKY PERSPECTIVE CHAPTERS -->
+    <section class="stack-section" id="lab-stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="stack-intro" data-reveal>
+          <h2 id="stack-heading">Nothing added. Nothing hidden.</h2>
+          <p>Scroll through our stacked Chennai lab cards—every number verified per 100g.</p>
+        </div>
+
+        <div class="stack-deck" id="stackDeck">
+          <article class="stack-card stack-card--1" data-stack-idx="0">
+            <div class="stack-card-head">
+              <h3>Gingelly Oil · Lab Profile</h3>
+              <span class="stack-tag">Card 01 / 03 · Per 100g</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-box"><span class="metric-big">899.4 kCal</span><span class="metric-sub">Energy Value</span></div>
+              <div class="metric-box"><span class="metric-big">99.94 g</span><span class="metric-sub">Total Fat (0g Trans Fat)</span></div>
+              <div class="metric-box"><span class="metric-big">41.95 g</span><span class="metric-sub">Monounsaturated (MUFA)</span></div>
+              <div class="metric-box"><span class="metric-big">40.57 g</span><span class="metric-sub">Polyunsaturated (PUFA)</span></div>
+              <div class="metric-box"><span class="metric-big">0 mg</span><span class="metric-sub">Cholesterol</span></div>
+              <div class="metric-box"><span class="metric-big">Argemone Free</span><span class="metric-sub">Batch Lab Verified</span></div>
+            </div>
+          </article>
+
+          <article class="stack-card stack-card--2" data-stack-idx="1">
+            <div class="stack-card-head">
+              <h3>Idli &amp; Dosa Batter · Daily Profile</h3>
+              <span class="stack-tag">Card 02 / 03 · Per 100g</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-box"><span class="metric-big">140 kCal</span><span class="metric-sub">Energy Value</span></div>
+              <div class="metric-box"><span class="metric-big">4.5 g</span><span class="metric-sub">Natural Lentil Protein</span></div>
+              <div class="metric-box"><span class="metric-big">30 g</span><span class="metric-sub">Total Carbohydrate</span></div>
+              <div class="metric-box"><span class="metric-big">0.08 g</span><span class="metric-sub">Total Fat (0g Trans)</span></div>
+              <div class="metric-box"><span class="metric-big">18 mg</span><span class="metric-sub">Natural Calcium</span></div>
+              <div class="metric-box"><span class="metric-big">4 Ingredients</span><span class="metric-sub">Rice, Urad, Fenugreek, Salt</span></div>
+            </div>
+          </article>
+
+          <article class="stack-card stack-card--3" data-stack-idx="2">
+            <div class="stack-card-head">
+              <h3>First Press vs. Mass Refined</h3>
+              <span class="stack-tag">Card 03 / 03 · Drag to Compare</span>
+            </div>
+            <div class="compare-stage" id="compareStage">
+              <div class="compare-layer compare-layer--refined">
+                <img src="assets/asset-10.webp" alt="Pale industrial refined vegetable oil pouring from a steel pipe" />
+              </div>
+              <div class="compare-layer compare-layer--chekku">
+                <img src="assets/asset-01.webp" alt="Golden-amber sesame oil pouring from a traditional wooden chekku mill" />
+              </div>
+              <div class="compare-scrim" aria-hidden="true"></div>
+              <div class="compare-label compare-label--left">
+                <strong>Wooden Chekku</strong>
+                <span>Ambient cold-press. Retains sesamol &amp; deep aroma.</span>
+              </div>
+              <div class="compare-label compare-label--right">
+                <strong>Mass Refined</strong>
+                <span>High-heat solvent extraction. Stripped of flavor.</span>
+              </div>
+              <div class="compare-divider" aria-hidden="true"></div>
+              <div class="compare-handle" aria-hidden="true">&#8596;</div>
+              <input class="compare-range" id="compareRange" type="range" min="6" max="94" value="50" aria-label="Compare wooden chekku oil with refined oil" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 9: KINETIC WORD-SCRUB MANIFESTO -->
+    <section class="manifesto-section" id="manifesto" aria-label="Brand manifesto">
+      <div class="wrap">
+        <p class="manifesto-text" id="scrubManifesto">
+          True South Indian flavor never comes from high-heat factory refining. We press whole sesame seeds slowly in wood, wet-grind batter on black granite every morning, and seal every batch in Chennai with nothing hidden.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="footer-meta-grid">
+        <div class="footer-col">
+          <h3>House of Murugan Idli Shop</h3>
+          <ul>
+            <li>Authentic South Indian cold-pressed oils, fresh stone-ground batter, and signature podis.</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pantry</h3>
+          <ul>
+            <li><a href="#filmstrip">Gingelly Oil</a></li>
+            <li><a href="#filmstrip">Groundnut Oil</a></li>
+            <li><a href="#filmstrip">Idli &amp; Dosa Batter</a></li>
+            <li><a href="#filmstrip">Signature Idli Podi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Chennai Desk</h3>
+          <ul>
+            <li><a href="tel:+919841738729">+91 98 417 38729</a></li>
+            <li>044 2250 0587 / 044 4361 8011</li>
+            <li><a href="mailto:customercare@mi.co.in">customercare@mi.co.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-giant" id="footerGiant">MI Foods</div>
+
+      <div class="footer-bottom">
+        <span>MI Foods &amp; Murugan Idli FMCG</span>
+        <span>Chennai, Tamil Nadu</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PANTRY BAG DRAWER -->
+  <div class="bag-backdrop" id="bagBackdrop"></div>
+  <aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+    <div class="bag-head">
+      <h2 id="bagTitle">Pantry Bag</h2>
+      <button class="bag-close" type="button" id="closeBagBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="bag-items" id="bagItems">
+      <p class="bag-empty">Your pantry bag is empty.</p>
+    </div>
+    <div class="bag-foot">
+      <div class="bag-total">
+        <span>Subtotal</span>
+        <span id="bagSubtotal">₹0</span>
+      </div>
+      <button class="btn-checkout" type="button" id="checkoutBtn" disabled>Order via WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"><span class="custom-cursor-label" id="customCursorLabel"></span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      /* -------------------------------------------------------------------
+         ACT 0: SPLIT-CRACK CURTAIN INTRO (KEPT)
+      ------------------------------------------------------------------- */
+      const splitIntro = document.getElementById("splitIntro");
+      const crackParticles = document.getElementById("crackParticles");
+      const replayIntroBtn = document.getElementById("replayIntroBtn");
+
+      if (crackParticles) {
+        const coords = [
+          [-260, -190, 42, 1.2, 14, 22], [240, -170, -35, 1.1, 12, 18],
+          [-320, 40, 80, 1.3, 16, 11], [310, 60, -64, 1.2, 15, 21],
+          [-180, 210, 25, 1.0, 12, 16], [210, 220, -48, 1.15, 13, 19],
+          [-120, -250, 110, 0.9, 10, 15], [140, -240, -90, 0.95, 11, 16],
+          [-380, -70, 55, 1.1, 11, 17], [370, -80, -75, 1.1, 12, 18]
+        ];
+        crackParticles.innerHTML = coords.map(([tx, ty, rot, sc, w, h]) =>
+          `<span class="c-particle" style="--tx:${tx}px;--ty:${ty}px;--rot:${rot}deg;--sc:${sc};width:${w}px;height:${h}px;"></span>`
+        ).join("");
+      }
+
+      let introTimers = [];
+      function runSplitIntro() {
+        if (!splitIntro || reduceMotion) {
+          if (splitIntro) splitIntro.classList.add("is-done");
+          return;
+        }
+        introTimers.forEach(clearTimeout);
+        introTimers = [];
+        splitIntro.classList.remove("is-done", "is-loading", "is-cracking", "is-open");
+        void splitIntro.offsetWidth;
+        splitIntro.classList.add("is-loading");
+        introTimers.push(setTimeout(() => splitIntro.classList.add("is-cracking"), 1450));
+        introTimers.push(setTimeout(() => splitIntro.classList.add("is-open"), 1900));
+        introTimers.push(setTimeout(() => splitIntro.classList.add("is-done"), 3900));
+      }
+      runSplitIntro();
+      if (replayIntroBtn) {
+        replayIntroBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(runSplitIntro, 180);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         TOAST & PANTRY BAG STATE
+      ------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-shown");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-shown"), 2400);
+      }
+
+      const bag = new Map();
+      const openBagBtn = document.getElementById("openBagBtn");
+      const closeBagBtn = document.getElementById("closeBagBtn");
+      const bagDrawer = document.getElementById("bagDrawer");
+      const bagBackdrop = document.getElementById("bagBackdrop");
+      const bagCountEl = document.getElementById("bagCount");
+      const bagItemsEl = document.getElementById("bagItems");
+      const bagSubtotalEl = document.getElementById("bagSubtotal");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      function openBag() {
+        bagDrawer.classList.add("open");
+        bagBackdrop.classList.add("open");
+        closeBagBtn.focus();
+      }
+      function closeBag() {
+        bagDrawer.classList.remove("open");
+        bagBackdrop.classList.remove("open");
+        openBagBtn.focus();
+      }
+      openBagBtn.addEventListener("click", openBag);
+      closeBagBtn.addEventListener("click", closeBag);
+      bagBackdrop.addEventListener("click", closeBag);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && bagDrawer.classList.contains("open")) closeBag();
+      });
+
+      function renderBag() {
+        let totalQty = 0;
+        let subtotal = 0;
+        bagItemsEl.innerHTML = "";
+        if (bag.size === 0) {
+          bagItemsEl.innerHTML = '<p class="bag-empty">Your pantry bag is empty.</p>';
+          checkoutBtn.disabled = true;
+        } else {
+          bag.forEach((item, key) => {
+            totalQty += item.qty;
+            subtotal += item.price * item.qty;
+            const row = document.createElement("div");
+            row.className = "bag-row";
+            row.innerHTML = `
+              <div>
+                <div class="bag-row-title">${item.name}</div>
+                <div class="bag-row-meta">${item.size} · ₹${item.price}</div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-act="dec" data-key="${key}" aria-label="Decrease quantity">-</button>
+                <span>${item.qty}</span>
+                <button type="button" class="qty-btn" data-act="inc" data-key="${key}" aria-label="Increase quantity">+</button>
+              </div>
+            `;
+            bagItemsEl.appendChild(row);
+          });
+          checkoutBtn.disabled = false;
+        }
+        bagCountEl.textContent = String(totalQty);
+        bagSubtotalEl.textContent = "₹" + subtotal;
+      }
+
+      function addToBag(id, name, size, price) {
+        const key = id + ":" + size;
+        const existing = bag.get(key);
+        if (existing) existing.qty += 1;
+        else bag.set(key, { name, size, price, qty: 1 });
+        openBagBtn.classList.remove("is-bump");
+        void openBagBtn.offsetWidth;
+        openBagBtn.classList.add("is-bump");
+        renderBag();
+        showToast(`Added ${name} (${size}) to Pantry Bag`);
+      }
+
+      bagItemsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".qty-btn");
+        if (!btn) return;
+        const item = bag.get(btn.dataset.key);
+        if (!item) return;
+        if (btn.dataset.act === "inc") item.qty += 1;
+        else item.qty -= 1;
+        if (item.qty <= 0) bag.delete(btn.dataset.key);
+        renderBag();
+      });
+
+      checkoutBtn.addEventListener("click", () => {
+        if (bag.size === 0) return;
+        const lines = ["Hello MI Foods, I would like to order:"];
+        let total = 0;
+        bag.forEach((item) => {
+          lines.push(`- ${item.name} (${item.size}) x ${item.qty} = ₹${item.price * item.qty}`);
+          total += item.price * item.qty;
+        });
+        lines.push(`Total: ₹${total}`);
+        const url = "https://wa.me/919841738729?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(url, "_blank", "noopener");
+      });
+
+      /* -------------------------------------------------------------------
+         SECTION 3: CLICK TO TOGGLE INDIVIDUAL 3D FLIP CARD OVERRIDE
+      ------------------------------------------------------------------- */
+      const flipCards = document.querySelectorAll(".flip-card");
+      const manualFlipped = [false, false, false];
+      flipCards.forEach((card, i) => {
+        const toggle = () => { manualFlipped[i] = !manualFlipped[i]; };
+        card.addEventListener("click", toggle);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         SECTION 5: FILMSTRIP CARD SIZE & ADD CONTROLS
+      ------------------------------------------------------------------- */
+      document.querySelectorAll(".film-card").forEach((card) => {
+        const priceEl = card.querySelector("[data-fprice]");
+        const name = card.querySelector("h3").textContent.trim();
+        const id = card.dataset.filmId;
+        const sizeBtns = card.querySelectorAll(".size-btn-dark");
+        sizeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            sizeBtns.forEach((b) => b.setAttribute("aria-pressed", "false"));
+            btn.setAttribute("aria-pressed", "true");
+            priceEl.textContent = "₹" + btn.dataset.fval;
+          });
+        });
+        card.querySelector(".film-add-btn").addEventListener("click", () => {
+          const active = card.querySelector('.size-btn-dark[aria-pressed="true"]');
+          addToBag(id, name, active.dataset.fsize, Number(active.dataset.fval));
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         SECTION 7: MAGNETIC CURSOR-TRACKING PANTRY INDEX
+      ------------------------------------------------------------------- */
+      const cursorPreview = document.getElementById("cursorPreview");
+      const cursorPreviewImg = document.getElementById("cursorPreviewImg");
+      const indexRows = document.querySelectorAll(".index-row");
+      let previewVisible = false;
+      let pxTarget = 0, pyTarget = 0, pxCur = 0, pyCur = 0;
+
+      indexRows.forEach((row) => {
+        row.addEventListener("mouseenter", () => {
+          if (reduceMotion || window.innerWidth <= 1024) return;
+          cursorPreviewImg.src = row.dataset.previewImg;
+          previewVisible = true;
+          cursorPreview.classList.add("is-visible");
+        });
+        row.addEventListener("mouseleave", () => {
+          previewVisible = false;
+          cursorPreview.classList.remove("is-visible");
+        });
+      });
+
+      document.querySelectorAll("[data-qadd]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const [id, name, size, price] = btn.dataset.qadd.split(":");
+          addToBag(id, name, size, Number(price));
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         SECTION 8: COMPARE SLIDER
+      ------------------------------------------------------------------- */
+      const compareStage = document.getElementById("compareStage");
+      const compareRange = document.getElementById("compareRange");
+      let userDraggedCompare = false;
+      if (compareRange && compareStage) {
+        compareRange.addEventListener("input", () => {
+          userDraggedCompare = true;
+          compareStage.style.setProperty("--split", compareRange.value + "%");
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         SECTION 9: KINETIC WORD-SCRUB MANIFESTO SPLIT
+      ------------------------------------------------------------------- */
+      const manifestoEl = document.getElementById("scrubManifesto");
+      const goldWords = new Set(["sesame", "wood,", "granite", "chennai", "nothing", "hidden."]);
+      let scrubWords = [];
+      if (manifestoEl && !reduceMotion) {
+        const words = manifestoEl.textContent.trim().split(/\s+/);
+        manifestoEl.innerHTML = words.map((w) => {
+          const isGold = goldWords.has(w.toLowerCase());
+          return `<span class="scrub-word${isGold ? " is-gold" : ""}">${w}</span>`;
+        }).join(" ");
+        scrubWords = Array.from(manifestoEl.querySelectorAll(".scrub-word"));
+      }
+
+      /* -------------------------------------------------------------------
+         REVEAL OBSERVER
+      ------------------------------------------------------------------- */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -36px 0px" });
+      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+      /* -------------------------------------------------------------------
+         UNIFIED 60FPS SCROLL & POINTER ENGINE
+      ------------------------------------------------------------------- */
+      const scrollRailFill = document.getElementById("scrollRailFill");
+      const siteHeader = document.getElementById("siteHeader");
+      const heroBg = document.getElementById("heroBg");
+      const heroType = document.getElementById("heroType");
+      const heroLine1 = document.getElementById("heroLine1");
+      const heroLine2 = document.getElementById("heroLine2");
+      const heroSubject = document.getElementById("heroSubject");
+      const heroCardLeft = document.getElementById("heroCardLeft");
+      const heroCardRight = document.getElementById("heroCardRight");
+
+      const rotateStage = document.getElementById("first-press");
+      const rotateBgWord = document.getElementById("rotateBgWord");
+      const rotateHalo = document.getElementById("rotateHalo");
+      const rotateBottle = document.getElementById("rotateBottle");
+      const specFills = document.querySelectorAll("[data-spec-bar]");
+
+      const splitFlipStage = document.getElementById("split-craft");
+      const trioRow = document.getElementById("trioRow");
+
+      const apertureStage = document.getElementById("stone-portal");
+      const apertureMedia = document.getElementById("apertureMedia");
+      const apertureImg = document.getElementById("apertureImg");
+      const apLeft = document.getElementById("apLeft");
+      const apRight = document.getElementById("apRight");
+      const apertureCopy = document.getElementById("apertureCopy");
+
+      const filmstripStage = document.getElementById("filmstrip");
+      const filmRail = document.getElementById("filmRail");
+      const filmTrackFill = document.getElementById("filmTrackFill");
+      const filmCounter = document.getElementById("filmCounter");
+      const filmImgs = document.querySelectorAll(".film-media img");
+
+      const fannedWrap = document.getElementById("fannedWrap");
+      const fanCards = document.querySelectorAll(".fan-card");
+      const stackCards = document.querySelectorAll(".stack-card");
+      const footerEl = document.getElementById("footer");
+      const footerGiant = document.getElementById("footerGiant");
+
+      const lightSections = [
+        document.getElementById("first-press"),
+        document.getElementById("stone-portal"),
+        document.getElementById("rituals"),
+        document.getElementById("lab-stack")
+      ].filter(Boolean);
+
+      let targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
+      let smoothY = window.scrollY;
+
+      if (!reduceMotion) {
+        window.addEventListener("pointermove", (e) => {
+          targetMx = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetMy = (e.clientY / window.innerHeight - 0.5) * 2;
+          pxTarget = e.clientX;
+          pyTarget = e.clientY;
+        }, { passive: true });
+      } else {
+        specFills.forEach((f) => { f.style.width = f.dataset.specBar + "%"; });
+      }
+
+      function tickFrame() {
+        const rawY = window.scrollY;
+        smoothY += (rawY - smoothY) * 0.14;
+        curMx += (targetMx - curMx) * 0.08;
+        curMy += (targetMy - curMy) * 0.08;
+
+        const vh = window.innerHeight;
+        const vw = window.innerWidth;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        if (scrollRailFill) scrollRailFill.style.transform = `scaleX(${clamp(rawY / maxScroll, 0, 1)})`;
+
+        // Adaptive light/dark header
+        const headerY = 48;
+        let onLight = false;
+        for (const sec of lightSections) {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= headerY && r.bottom >= headerY) { onLight = true; break; }
+        }
+        siteHeader.classList.toggle("is-light", onLight);
+
+        if (!reduceMotion) {
+          // 1. Hero 4-plane depth (KEPT)
+          const hy = clamp(smoothY, 0, vh * 1.1);
+          const hp = hy / (vh * 1.1);
+          if (heroBg) heroBg.style.transform = `translate3d(${curMx * -10}px, ${hy * 0.2 + curMy * -6}px, 0) scale(${1.05 + hp * 0.09})`;
+          if (heroType) {
+            heroType.style.transform = `translate3d(0, calc(-10vh + ${hy * 0.28}px), 0)`;
+            heroType.style.opacity = String(clamp(1 - hp * 1.15, 0, 1));
+          }
+          if (heroLine1) heroLine1.style.transform = `translate3d(${-hp * 48 + curMx * 5}px, 0, 0)`;
+          if (heroLine2) heroLine2.style.transform = `translate3d(${hp * 48 + curMx * -5}px, 0, 0)`;
+          if (heroSubject) heroSubject.style.transform = `translate3d(calc(-50% + ${curMx * 14}px), ${hy * -0.16 + curMy * 10}px, 0) scale(${1 + hp * 0.05})`;
+          if (heroCardLeft) heroCardLeft.style.transform = `translate3d(${curMx * -10}px, ${hy * -0.22 + curMy * 8}px, 0)`;
+          if (heroCardRight) heroCardRight.style.transform = `translate3d(${curMx * 12}px, ${hy * -0.28 + curMy * -6}px, 0)`;
+
+          // 2. Fixed Uncut Bottle 3D Scroll-Tilt + Spec Bars
+          if (rotateStage) {
+            const rr = rotateStage.getBoundingClientRect();
+            const span = Math.max(1, rotateStage.offsetHeight - vh);
+            const rp = clamp(-rr.top / span, 0, 1);
+            const swingT = clamp(rp / 0.82, 0, 1);
+            const easedSwing = 1 - Math.pow(1 - swingT, 2.2);
+            const angle = -30 * (1 - easedSwing);
+            const bScale = 0.94 + easedSwing * 0.10;
+            if (rotateBottle) rotateBottle.style.transform = `rotate(${angle.toFixed(2)}deg) scale(${bScale.toFixed(3)})`;
+            if (rotateHalo) rotateHalo.style.transform = `rotate(${(-36 + easedSwing * 36).toFixed(1)}deg) scale(${(0.92 + easedSwing * 0.12).toFixed(3)})`;
+            if (rotateBgWord) rotateBgWord.style.transform = `translate(calc(-50% + ${(0.5 - rp) * 180}px), -50%)`;
+            const barProg = clamp((rp - 0.06) / 0.65, 0, 1);
+            specFills.forEach((f) => {
+              const targetPct = parseFloat(f.dataset.specBar);
+              f.style.width = (targetPct * barProg).toFixed(1) + "%";
+            });
+          }
+
+          // 3. Codegrid Split-Image 3D Flipping Cards (desktop)
+          if (splitFlipStage && trioRow && vw > 720) {
+            const sr = splitFlipStage.getBoundingClientRect();
+            const sSpan = Math.max(1, splitFlipStage.offsetHeight - vh);
+            const sp = clamp(-sr.top / sSpan, 0, 1);
+            // Phase 1 (0 -> 0.38): split gap & round corners
+            const splitP = clamp(sp / 0.38, 0, 1);
+            const easedSplit = 1 - Math.pow(1 - splitP, 3);
+            trioRow.style.setProperty("--trio-gap", (easedSplit * 26).toFixed(1) + "px");
+            trioRow.style.setProperty("--trio-radius", (easedSplit * 22).toFixed(1) + "px");
+            trioRow.style.setProperty("--tag-op", easedSplit.toFixed(2));
+
+            // Phase 2 (0.38 -> 0.92): staggered 180deg 3D Y-flip
+            flipCards.forEach((card, idx) => {
+              const start = 0.36 + idx * 0.12;
+              const fp = clamp((sp - start) / 0.32, 0, 1);
+              const easedFlip = fp < 0.5 ? 4 * fp * fp * fp : 1 - Math.pow(-2 * fp + 2, 3) / 2;
+              let deg = easedFlip * 180;
+              if (manualFlipped[idx]) deg = (deg + 180) % 360;
+              const tiltZ = (idx - 1) * (1 - easedFlip) * easedSplit * 2.5;
+              card.style.transform = `rotateY(${deg.toFixed(1)}deg) rotateZ(${tiltZ.toFixed(2)}deg)`;
+            });
+          }
+
+          // 4. JS Mastery Expanding Arch Aperture Mask Reveal + Extended Full-Image Macro Zoom Hold
+          if (apertureStage && apertureMedia) {
+            const ar = apertureStage.getBoundingClientRect();
+            const aSpan = Math.max(1, apertureStage.offsetHeight - vh);
+            const ap = clamp(-ar.top / aSpan, 0, 1);
+            // Phase 1 (0 -> 0.56): expand arch smoothly to full bleed
+            const openP = clamp(ap / 0.56, 0, 1);
+            const eased = 1 - Math.pow(1 - openP, 2.4);
+            // Phase 2 (0.56 -> 1.0): hold full-bleed while zooming cinematically into the granite attukal
+            const holdZoomP = clamp((ap - 0.56) / 0.44, 0, 1);
+            const vIns = (20 * (1 - eased)).toFixed(2);
+            const hIns = (30 * (1 - eased)).toFixed(2);
+            const rad = Math.round(220 * (1 - eased));
+            apertureMedia.style.clipPath = `inset(${vIns}% ${hIns}% ${vIns}% ${hIns}% round ${rad}px)`;
+            if (apertureImg) {
+              const imgScale = openP < 1 ? (1.16 - eased * 0.14) : (1.02 + holdZoomP * 0.14);
+              apertureImg.style.transform = `scale(${imgScale.toFixed(3)})`;
+            }
+            if (apLeft) {
+              apLeft.style.transform = `translate3d(${(-eased * 180).toFixed(1)}px, 0, 0)`;
+              apLeft.style.opacity = String(clamp(1 - eased * 1.35, 0, 1));
+            }
+            if (apRight) {
+              apRight.style.transform = `translate3d(${(eased * 180).toFixed(1)}px, 0, 0)`;
+              apRight.style.opacity = String(clamp(1 - eased * 1.35, 0, 1));
+            }
+            if (apertureCopy) {
+              const cop = clamp((ap - 0.38) / 0.24, 0, 1);
+              apertureCopy.style.opacity = cop.toFixed(2);
+              apertureCopy.style.transform = `translateX(-50%) translateY(${((1 - cop) * 28).toFixed(1)}px)`;
+            }
+          }
+
+          // 5. Horizontal Scroll Filmstrip Gallery (Vertical -> Horizontal)
+          if (filmstripStage && filmRail) {
+            const flr = filmstripStage.getBoundingClientRect();
+            const flSpan = Math.max(1, filmstripStage.offsetHeight - vh);
+            const flp = clamp(-flr.top / flSpan, 0, 1);
+            const maxShift = Math.max(0, filmRail.scrollWidth - vw + 48);
+            filmRail.style.transform = `translate3d(${(-flp * maxShift).toFixed(1)}px, 0, 0)`;
+            if (filmTrackFill) filmTrackFill.style.transform = `scaleX(${Math.max(0.08, flp).toFixed(3)})`;
+            if (filmCounter) {
+              const activeNum = Math.min(4, Math.floor(flp * 3.99) + 1);
+              filmCounter.textContent = `0${activeNum} / 04`;
+            }
+            // Subtle internal image parallax inside each card
+            filmImgs.forEach((im) => {
+              im.style.transform = `translate3d(${(-flp * 14).toFixed(1)}%, 0, 0)`;
+            });
+          }
+
+          // 6. KEPT: Fanned 3D Card Deck ("Four kitchen rituals, one unified bag.")
+          if (fannedWrap && fanCards.length === 4) {
+            const fr = fannedWrap.getBoundingClientRect();
+            const fp = clamp((vh * 0.9 - fr.top) / (vh * 0.72), 0, 1);
+            const eased = 1 - Math.pow(1 - fp, 3);
+            const fanAngles = [-19, -6, 7, 20];
+            const fanX = [-96, -32, 34, 98];
+            const fanY = [18, -6, -4, 22];
+            fanCards.forEach((card, i) => {
+              card.style.transform = `translate3d(${(fanX[i] * eased).toFixed(1)}px, ${(fanY[i] * eased).toFixed(1)}px, 0) rotate(${(fanAngles[i] * eased).toFixed(1)}deg)`;
+              card.style.zIndex = String(i + 1);
+            });
+          }
+
+          // 7. Magnetic Cursor-Tracking Preview Card
+          if (cursorPreview && previewVisible) {
+            pxCur += (pxTarget - pxCur) * 0.14;
+            pyCur += (pyTarget - pyCur) * 0.14;
+            const dx = clamp((pxTarget - pxCur) * 0.12, -12, 12);
+            cursorPreview.style.transform = `translate3d(${(pxCur + 28).toFixed(1)}px, ${(pyCur - 140).toFixed(1)}px, 0) rotate(${dx.toFixed(1)}deg)`;
+          }
+
+          // 8. Stacking Perspective Cards Depth Scale + Compare Auto-Sweep
+          stackCards.forEach((card, idx) => {
+            const next = stackCards[idx + 1];
+            if (!next) return;
+            const nr = next.getBoundingClientRect();
+            const overlap = clamp((vh - nr.top) / (vh * 0.65), 0, 1);
+            const sc = 1 - overlap * 0.055;
+            card.style.transform = `scale(${sc.toFixed(3)})`;
+          });
+          if (compareStage && compareRange && !userDraggedCompare) {
+            const cr = compareStage.getBoundingClientRect();
+            if (cr.top < vh && cr.bottom > 0) {
+              const cp = clamp((vh - cr.top) / (vh * 0.95), 0, 1);
+              const val = 24 + (1 - Math.pow(1 - cp, 3)) * 28;
+              compareStage.style.setProperty("--split", val.toFixed(1) + "%");
+              compareRange.value = String(Math.round(val));
+            }
+          }
+
+          // 9. Kinetic Word-by-Word Scroll Scrub Manifesto
+          if (manifestoEl && scrubWords.length > 0) {
+            const mr = manifestoEl.getBoundingClientRect();
+            const mp = clamp((vh * 0.85 - mr.top) / (vh * 0.65 + mr.height * 0.45), 0, 1);
+            const lit = Math.floor(mp * scrubWords.length);
+            for (let i = 0; i < scrubWords.length; i++) {
+              scrubWords[i].classList.toggle("is-lit", i <= lit);
+            }
+          }
+
+          // 10. Giant Footer Wordmark Rise
+          if (footerEl && footerGiant) {
+            const ftr = footerEl.getBoundingClientRect();
+            if (ftr.top < vh) {
+              const ftp = clamp((vh - ftr.top) / (vh * 0.8), 0, 1);
+              footerGiant.style.transform = `translate3d(0, ${(1 - ftp) * 54}px, 0)`;
+              footerGiant.style.opacity = String((0.3 + ftp * 0.7).toFixed(2));
+            }
+          }
+        }
+
+        requestAnimationFrame(tickFrame);
+      }
+      requestAnimationFrame(tickFrame);
+
+      /* -------------------------------------------------------------------
+         ADVANCED MOTION LAYER: MAGNETIC BUTTONS + 3D SPECULAR TILT +
+         VELOCITY SKEW + BESPOKE EDITORIAL CURSOR RING
+      ------------------------------------------------------------------- */
+      if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        // 1. Magnetic pull on architectural CTAs & Bag trigger
+        document.querySelectorAll(".magnetic-el, .film-add-btn, .index-quick-add").forEach((el) => {
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            const mx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+            const my = (e.clientY - (r.top + r.height / 2)) * 0.28;
+            el.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+          });
+          el.addEventListener("pointerleave", () => {
+            el.style.transform = "";
+          });
+        });
+
+        // 2. 3D Perspective Tilt + Specular Golden Light Glint on Cards
+        document.querySelectorAll(".film-card, .metric-box, .spec-card").forEach((card) => {
+          card.classList.add("tilt-card");
+          const glint = document.createElement("div");
+          glint.className = "tilt-glint";
+          card.appendChild(glint);
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            const rotY = (x - 0.5) * 9;
+            const rotX = (0.5 - y) * 9;
+            card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+            card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+            card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+
+        // 3. Bespoke Hairline Cursor Ring + Contextual Micro-Labels (DRAG / FLIP)
+        const cEl = document.getElementById("customCursor");
+        const cLabel = document.getElementById("customCursorLabel");
+        let cxT = -100, cyT = -100, cxC = -100, cyC = -100;
+        let lastScrollForVel = window.scrollY;
+        let scrollVel = 0;
+        const filmCardsAll = document.querySelectorAll(".film-card");
+
+        window.addEventListener("pointermove", (e) => {
+          cxT = e.clientX;
+          cyT = e.clientY;
+        }, { passive: true });
+
+        document.querySelectorAll("a, button").forEach((el) => {
+          el.addEventListener("mouseenter", () => cEl.classList.add("is-hover"));
+          el.addEventListener("mouseleave", () => cEl.classList.remove("is-hover"));
+        });
+
+        const cmpEl = document.getElementById("compareStage");
+        if (cmpEl) {
+          cmpEl.addEventListener("mouseenter", () => {
+            cLabel.textContent = "DRAG";
+            cEl.classList.add("has-label");
+          });
+          cmpEl.addEventListener("mouseleave", () => cEl.classList.remove("has-label"));
+        }
+        document.querySelectorAll(".flip-card").forEach((fc) => {
+          fc.addEventListener("mouseenter", () => {
+            cLabel.textContent = "FLIP";
+            cEl.classList.add("has-label");
+          });
+          fc.addEventListener("mouseleave", () => cEl.classList.remove("has-label"));
+        });
+
+        function motionPolishTick() {
+          cxC += (cxT - cxC) * 0.18;
+          cyC += (cyT - cyC) * 0.18;
+          if (cEl) {
+            const half = cEl.offsetWidth / 2;
+            cEl.style.transform = `translate3d(${(cxC - half).toFixed(1)}px, ${(cyC - half).toFixed(1)}px, 0)`;
+          }
+
+          // Scroll-velocity inertia skew on horizontal filmstrip cards
+          const nowY = window.scrollY;
+          const instantVel = nowY - lastScrollForVel;
+          lastScrollForVel = nowY;
+          scrollVel += (instantVel - scrollVel) * 0.12;
+          const skew = Math.max(-5, Math.min(5, scrollVel * 0.09));
+          if (Math.abs(skew) > 0.08) {
+            filmCardsAll.forEach((fc) => {
+              if (!fc.matches(":hover")) {
+                fc.style.transform = `skewX(${(-skew).toFixed(2)}deg)`;
+              }
+            });
+          } else {
+            filmCardsAll.forEach((fc) => {
+              if (!fc.matches(":hover") && fc.style.transform.startsWith("skewX")) {
+                fc.style.transform = "";
+              }
+            });
+          }
+          requestAnimationFrame(motionPolishTick);
+        }
+        requestAnimationFrame(motionPolishTick);
+      }
+    })();
+  </script>
+</body>
+</html>
