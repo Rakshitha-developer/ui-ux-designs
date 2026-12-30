@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arty Hinu — Handcrafted Hampers, Return Gifts &amp; Custom Chocolates (₹25)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            linen: '#F0E9DE',
+            burgundy: '#6D1B2C',
+            oxblood: '#430D18',
+            plum: '#7A5B87',
+            olive: '#8F8A2E',
+            gold: '#C9A255',
+            velvet: '#140F10',
+            ink: '#1E1B1A',
+            muted: '#665E58'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --canvas: #FAF7F2;
+      --velvet: #140F10;
+      --burgundy: #6D1B2C;
+      --gold: #C9A255;
+      --olive: #8F8A2E;
+      --ink: #1E1B1A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+    }
+    body.box-locked { overflow: hidden; }
+
+    /* ================= ULTRA-LUXURY VELVET GIFT BOX INTRO ================= */
+    #gift-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      pointer-events: auto;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.78s, visibility 0.65s ease 0.78s;
+    }
+    #gift-intro.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Golden light seam flash as the double lids split open */
+    .seam-flash {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 0px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, transparent 0%, #FBF0C4 28%, #FFFFFF 50%, #FBF0C4 72%, transparent 100%);
+      box-shadow: 0 0 60px 18px rgba(244, 223, 159, 0.78);
+      opacity: 0;
+      z-index: 121;
+      pointer-events: none;
+      transition: height 0.32s ease, opacity 0.42s ease;
+    }
+    #gift-intro.opening .seam-flash {
+      height: 4px;
+      opacity: 1;
+    }
+    #gift-intro.opened .seam-flash {
+      height: 0px;
+      opacity: 0;
+    }
+
+    .box-lid-half {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 50.4%;
+      background:
+        radial-gradient(circle at 50% 50%, #92203A 0%, #5B1122 54%, #2A070F 100%);
+      transition: transform 0.98s cubic-bezier(0.76, 0, 0.24, 1) 0.12s;
+      will-change: transform;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    /* Delicate woven velvet diagonal sheen */
+    .box-lid-half::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 8px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+    }
+    /* Gold filigree hairline inset frame */
+    .box-lid-half::after {
+      content: '';
+      position: absolute;
+      left: clamp(16px, 3.5vw, 42px);
+      right: clamp(16px, 3.5vw, 42px);
+      border: 1px solid rgba(201, 162, 85, 0.36);
+      pointer-events: none;
+    }
+    .box-lid-top {
+      top: 0;
+      border-bottom: 3px solid #C9A255;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+    .box-lid-top::after {
+      top: clamp(16px, 3vw, 32px);
+      bottom: 14px;
+      border-bottom: 0;
+      border-radius: 10px 10px 0 0;
+    }
+    .box-lid-bottom {
+      bottom: 0;
+      border-top: 3px solid #C9A255;
+      box-shadow: 0 -24px 70px rgba(0, 0, 0, 0.65);
+    }
+    .box-lid-bottom::after {
+      bottom: clamp(16px, 3vw, 32px);
+      top: 14px;
+      border-top: 0;
+      border-radius: 0 0 10px 10px;
+    }
+    #gift-intro.opening .box-lid-top {
+      transform: translate3d(0, -108%, 0);
+    }
+    #gift-intro.opening .box-lid-bottom {
+      transform: translate3d(0, 108%, 0);
+    }
+
+    /* Sculpted 3D Metallic Gold Satin Ribbons with stitched edges + silk shimmer */
+    .box-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: clamp(30px, 5.2vw, 54px);
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #7C5818 0%, #D9B462 18%, #F6E3A4 36%, #C9A255 55%, #F2DB96 76%, #7C5818 100%);
+      box-shadow: 0 0 36px rgba(201, 162, 85, 0.42), inset 0 0 0 2px rgba(90, 62, 16, 0.35);
+      overflow: hidden;
+    }
+    .box-ribbon-v::before {
+      content: '';
+      position: absolute;
+      inset: 0 4px;
+      border-left: 1px dashed rgba(255, 248, 220, 0.55);
+      border-right: 1px dashed rgba(255, 248, 220, 0.55);
+      pointer-events: none;
+    }
+    .box-ribbon-v::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+      transform: translateY(-110%);
+      animation: ribbonSilkV 3.6s ease-in-out infinite;
+    }
+    @keyframes ribbonSilkV {
+      0% { transform: translateY(-110%); }
+      55%, 100% { transform: translateY(110%); }
+    }
+
+    .box-ribbon-h {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: clamp(26px, 4.6vw, 46px);
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #7C5818 0%, #D9B462 18%, #F6E3A4 38%, #C9A255 58%, #F2DB96 78%, #7C5818 100%);
+      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(90, 62, 16, 0.35);
+      transition: transform 0.62s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+      z-index: 122;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .box-ribbon-h::before {
+      content: '';
+      position: absolute;
+      inset: 4px 0;
+      border-top: 1px dashed rgba(255, 248, 220, 0.55);
+      border-bottom: 1px dashed rgba(255, 248, 220, 0.55);
+      pointer-events: none;
+    }
+    .box-ribbon-h::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%);
+      transform: translateX(-110%);
+      animation: ribbonSilkH 4s ease-in-out infinite 0.5s;
+    }
+    @keyframes ribbonSilkH {
+      0% { transform: translateX(-110%); }
+      55%, 100% { transform: translateX(110%); }
+    }
+    #gift-intro.opening .box-ribbon-h {
+      transform: translateY(-50%) scaleX(0);
+      opacity: 0;
+    }
+
+    /* Sculpted 3D SVG Gold Satin Bow sitting behind the embossed seal */
+    .luxury-bow-wrap {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: clamp(240px, 56vw, 410px);
+      height: clamp(190px, 44vw, 315px);
+      transform: translate(-50%, -50%);
+      z-index: 124;
+      pointer-events: none;
+      transition: transform 0.68s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.42s ease;
+      filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.62));
+      will-change: transform, opacity;
+    }
+    #gift-intro.opening .luxury-bow-wrap {
+      transform: translate(-50%, -50%) scale(1.42) rotate(-8deg);
+      opacity: 0;
+    }
+
+    /* Center Embossed Gold Wax Seal + Concentric Ripple Rings */
+    .seal-stage {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 126;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    #unbox-btn {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+    #unbox-btn:hover .seal-disc {
+      transform: scale(1.09) rotate(-4deg);
+    }
+    #gift-intro.opening #unbox-btn {
+      transform: scale(1.48) rotate(12deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .seal-wave {
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(244, 223, 159, 0.68);
+      pointer-events: none;
+      animation: sealWave 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .seal-wave.w2 { animation-delay: 1.3s; }
+    @keyframes sealWave {
+      0% { transform: scale(0.95); opacity: 0.72; }
+      100% { transform: scale(1.62); opacity: 0; }
+    }
+
+    .seal-disc {
+      position: relative;
+      width: clamp(98px, 22vw, 136px);
+      height: clamp(98px, 22vw, 136px);
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 26%, #FFF2C6 0%, #DFBC68 42%, #B58B34 74%, #6D4C12 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #2B070F;
+      border: 4px solid #3B0B16;
+      box-shadow:
+        0 0 0 4px rgba(244, 223, 159, 0.5),
+        0 20px 55px rgba(0, 0, 0, 0.68),
+        inset 0 4px 12px rgba(255, 255, 255, 0.55),
+        inset 0 -6px 14px rgba(90, 56, 10, 0.55);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .seal-disc::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(59, 11, 22, 0.42);
+      pointer-events: none;
+    }
+
+    .lid-corner-label {
+      position: absolute;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(244, 223, 159, 0.78);
+      font-weight: 600;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .intro-cta-label {
+      position: fixed;
+      left: 50%;
+      top: calc(50% + clamp(122px, 20vw, 156px));
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 126;
+      width: max-content;
+      max-width: 90vw;
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    #gift-intro.opening .intro-cta-label {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+    }
+
+    #skip-intro-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 130;
+      transition: opacity 0.3s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+    #gift-intro.opening #skip-intro-btn,
+    #gift-intro.opened #skip-intro-btn { opacity: 0; pointer-events: none; }
+
+    /* ================= PROGRESS BAR & NAV ================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #6D1B2C 0%, #C9A255 55%, #8F8A2E 100%);
+      z-index: 90;
+      pointer-events: none;
+    }
+    #site-nav {
+      transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    #site-nav.scrolled {
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(30, 27, 26, 0.09);
+    }
+
+    /* ================= HERO DEPTH PLANES ================= */
+    .hero-giant {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(3.3rem, 15.8vw, 13.8rem);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: #6D1B2C;
+      will-change: transform, opacity;
+      user-select: none;
+    }
+    .hero-box-img {
+      will-change: transform;
+      box-shadow: 0 38px 80px -22px rgba(20, 15, 16, 0.42), 0 14px 30px -10px rgba(109, 27, 44, 0.25);
+    }
+
+    /* Floating keepsake card with progressive shadow (Short #3AR9UDRYv_E) */
+    .prog-shadow {
+      position: absolute;
+      inset: 8% 4% -12% 10%;
+      background: radial-gradient(ellipse at center, rgba(109, 27, 44, 0.46) 0%, rgba(122, 91, 135, 0.24) 48%, transparent 74%);
+      filter: blur(32px);
+      z-index: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* ================= FANNED CARD DECK (Short #RhS-6GCadYE 00:06) ================= */
+    .fan-stage {
+      position: relative;
+      height: clamp(330px, 52vw, 470px);
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      perspective: 1200px;
+    }
+    .fan-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(190px, 42vw, 270px);
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #FAF7F2;
+      box-shadow: 0 24px 55px -16px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transform-origin: center 88%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      will-change: transform;
+      background: #1E1B1A;
+    }
+    .fan-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fan-card-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 36px 14px 12px;
+      background: linear-gradient(to top, rgba(20, 15, 16, 0.92), transparent);
+      color: #FAF7F2;
+    }
+
+    /* ================= RADIAL CARD BURST (Short #RhS-6GCadYE 00:14) ================= */
+    .burst-track {
+      position: relative;
+      height: 185vh;
+    }
+    @media (max-width: 767px) {
+      .burst-track { height: 155vh; }
+    }
+    .burst-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .burst-card {
+      position: absolute;
+      width: clamp(112px, 19vw, 225px);
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #FAF7F2;
+      box-shadow: 0 22px 48px -12px rgba(20, 15, 16, 0.35);
+      will-change: transform, opacity;
+    }
+    .burst-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= SCROLLING SATIN RIBBON TAPE (Short #3Xplx8-ZbqM) ================= */
+    .ribbon-track {
+      overflow: hidden;
+      width: 100%;
+    }
+    .ribbon-inner {
+      display: flex;
+      gap: 2.5rem;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    /* ================= RANGE SLIDER ================= */
+    input[type="range"].arty-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: #3A3133;
+      outline: none;
+    }
+    input[type="range"].arty-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #C9A255;
+      border: 3px solid #140F10;
+      box-shadow: 0 4px 12px rgba(201, 162, 85, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].arty-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #C9A255;
+      border: 3px solid #140F10;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: #6D1B2C;
+      color: #FAF7F2;
+      border-color: #6D1B2C;
+    }
+    .swatch-btn.active {
+      outline: 2px solid #C9A255;
+      outline-offset: 2px;
+    }
+    .card-lift {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 58px -20px rgba(20, 15, 16, 0.25);
+    }
+    .card-lift:hover img {
+      transform: scale(1.055);
+    }
+    .card-lift img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth reveal */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-el.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ================= ENHANCED MOTION SYSTEM v2 ================= */
+    /* Soft lagging cursor gold aura (desktop only) */
+    #cursor-aura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 40;
+      background: radial-gradient(circle, rgba(201,162,85,0.16) 0%, rgba(109,27,44,0.06) 38%, transparent 70%);
+      transform: translate3d(-50%, -50%, 0);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: transform;
+      mix-blend-mode: multiply;
+    }
+    @media (pointer: fine) {
+      body.hero-revealed #cursor-aura { opacity: 1; }
+    }
+
+    /* Split-letter kinetic hero cascade */
+    .char-pop {
+      display: inline-block;
+      transform: translate3d(0, 115%, 0) rotate(6deg) scale(0.92);
+      opacity: 0;
+      filter: blur(8px);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease, filter 0.75s ease;
+      will-change: transform, opacity, filter;
+    }
+    body.hero-revealed .char-pop {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      opacity: 1;
+      filter: blur(0px);
+    }
+
+    /* Hero continuous gentle float + gold foil sheen sweep */
+    @keyframes heroLevitate {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -10px, 0); }
+    }
+    .hero-float-inner {
+      position: relative;
+      overflow: hidden;
+      animation: heroLevitate 5.2s ease-in-out infinite;
+    }
+    .sheen-sweep::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 22%, rgba(244, 223, 159, 0.38) 48%, rgba(255,255,255,0.5) 50%, rgba(244, 223, 159, 0.25) 53%, transparent 74%);
+      transform: translateX(-140%);
+      animation: sheenGlide 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @keyframes sheenGlide {
+      0% { transform: translateX(-140%); }
+      42%, 100% { transform: translateX(160%); }
+    }
+
+    /* Floating parallax hero badges */
+    .hero-badge-float {
+      animation: badgeBob 4.2s ease-in-out infinite;
+      will-change: transform;
+    }
+    .hero-badge-float.alt {
+      animation: badgeBobAlt 4.8s ease-in-out infinite;
+    }
+    @keyframes badgeBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    @keyframes badgeBobAlt {
+      0%, 100% { transform: translateY(0px) rotate(2deg); }
+      50% { transform: translateY(8px) rotate(-1.5deg); }
+    }
+
+    /* Continuous editorial filmstrip marquee with scroll-velocity skew */
+    .filmstrip-wrap {
+      overflow: hidden;
+      width: 100%;
+      padding: 1.5rem 0;
+      background: #140F10;
+      border-bottom: 1px solid rgba(201,162,85,0.22);
+    }
+    .filmstrip-track {
+      display: flex;
+      gap: 1.25rem;
+      width: max-content;
+      animation: filmstripScroll 28s linear infinite;
+      will-change: transform;
+    }
+    .filmstrip-wrap:hover .filmstrip-track {
+      animation-play-state: paused;
+    }
+    @keyframes filmstripScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .filmstrip-tile {
+      width: clamp(150px, 20vw, 220px);
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(201,162,85,0.35);
+      flex-shrink: 0;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      cursor: pointer;
+    }
+    .filmstrip-tile:hover {
+      transform: scale(1.06) translateY(-4px);
+      border-color: #C9A255;
+    }
+    .filmstrip-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Metrics draw-in hairline & ambient pulse ring */
+    .metrics-draw-line {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, #C9A255, #6D1B2C, #C9A255, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .metrics-draw-line.in { transform: scaleX(1); }
+
+    /* Rotating filigree mandala ring behind 212K+ burst */
+    .burst-ring {
+      position: absolute;
+      width: clamp(250px, 52vw, 560px);
+      height: clamp(250px, 52vw, 560px);
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(201, 162, 85, 0.55);
+      pointer-events: none;
+      z-index: 5;
+      will-change: transform, opacity;
+    }
+    .burst-ring::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border-radius: 9999px;
+      border: 1px solid rgba(109, 27, 44, 0.18);
+    }
+    @keyframes auraPulse {
+      0% { transform: scale(0.9); opacity: 0.55; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .burst-aura-wave {
+      position: absolute;
+      width: clamp(190px, 34vw, 310px);
+      height: clamp(190px, 34vw, 310px);
+      border-radius: 9999px;
+      border: 2px solid rgba(109, 27, 44, 0.28);
+      pointer-events: none;
+      z-index: 4;
+      animation: auraPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .burst-aura-wave.delay { animation-delay: 1.6s; }
+
+    .burst-card-tag {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 8px 6px;
+      background: linear-gradient(to top, rgba(20,15,16,0.88), transparent);
+      color: #FAF7F2;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Catalog card dynamic holographic gold glare */
+    .card-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(244,223,159,0.28) 0%, transparent 58%);
+      z-index: 4;
+    }
+    #catalog-grid article:hover .card-glare { opacity: 1; }
+
+    /* Magnetic CTA button transition */
+    .mag-btn {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+
+    /* Staggered spring card reveal */
+    .stagger-card {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.95);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+    .stagger-card.in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Quote Card Theme-Reactive Glow Halo */
+    #quote-card-shell {
+      position: relative;
+      transition: box-shadow 0.55s ease, border-color 0.55s ease;
+    }
+
+    /* Subtle spinning ambient sparkles */
+    .spin-slow {
+      display: inline-block;
+      animation: spinSlow 9s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .float-spark {
+      position: absolute;
+      color: #C9A255;
+      pointer-events: none;
+      opacity: 0.45;
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-float-inner, .sheen-sweep::after, .hero-badge-float, .hero-badge-float.alt,
+      .filmstrip-track, .burst-aura-wave, .spin-slow { animation: none !important; }
+      .char-pop { opacity: 1 !important; transform: none !important; filter: none !important; }
+      #cursor-aura { display: none !important; }
+    }
+
+    /* ================= CANVAS GOLD-DUST & CONFETTI ================= */
+    #intro-particles,
+    #hero-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #intro-particles { z-index: 123; }
+    #hero-particles { z-index: 15; }
+    #burst-confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 135;
+    }
+
+    /* ================= KINETIC MASK WIPE ================= */
+    .mask-wipe {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .mask-wipe > span {
+      display: inline-block;
+      transform: translate3d(0, 108%, 0);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+    body.hero-revealed .mask-wipe > span {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+    }
+    body.hero-revealed .mask-wipe.delay-1 > span { transition-delay: 0.12s; }
+    body.hero-revealed .mask-wipe.delay-2 > span { transition-delay: 0.24s; }
+
+    /* ================= STAGGERED CATALOG REVEAL ================= */
+    .stagger-card {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .stagger-card.in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Metric tabular numerals for smooth count-up */
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Live price roll bump */
+    #est-price {
+      display: inline-block;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+    }
+    #est-price.bump { transform: scale(1.08); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-el, .stagger-card, .mask-wipe > span {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .seal-disc { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="box-locked">
+  <div id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- ============ ULTRA-LUXURY VELVET GIFT BOX INTRO ============ -->
+  <div id="gift-intro" role="dialog" aria-label="Open Arty Hinu Luxury Gift Box">
+    <div class="box-lid-half box-lid-top">
+      <div class="box-ribbon-v"></div>
+      <span class="lid-corner-label hidden sm:block top-10 left-14">Est. 2019 · Kozhikode</span>
+      <span class="lid-corner-label hidden sm:block top-10 right-14">Pan-India Delivery</span>
+    </div>
+    <div class="box-lid-half box-lid-bottom">
+      <div class="box-ribbon-v"></div>
+      <span class="lid-corner-label hidden sm:block bottom-10 left-14">212K+ Celebrations · @arty_hinu</span>
+    </div>
+    <div class="box-ribbon-h"></div>
+    <div class="seam-flash" aria-hidden="true"></div>
+
+    <canvas id="intro-particles" aria-hidden="true"></canvas>
+
+    <!-- Sculpted 3D Metallic Gold Satin Bow -->
+    <svg class="luxury-bow-wrap" viewBox="0 0 360 280" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bowGoldL" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#8C631C" />
+          <stop offset="32%" stop-color="#F6E3A4" />
+          <stop offset="62%" stop-color="#C9A255" />
+          <stop offset="100%" stop-color="#6F4C12" />
+        </linearGradient>
+        <linearGradient id="bowGoldR" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8C631C" />
+          <stop offset="35%" stop-color="#F7E5AC" />
+          <stop offset="65%" stop-color="#C9A255" />
+          <stop offset="100%" stop-color="#6F4C12" />
+        </linearGradient>
+        <linearGradient id="bowTail" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E7CA7E" />
+          <stop offset="55%" stop-color="#C9A255" />
+          <stop offset="100%" stop-color="#7D5817" />
+        </linearGradient>
+      </defs>
+      <path d="M168 148 C134 188, 108 228, 72 256 L108 242 L116 268 C142 232, 162 192, 180 156 Z" fill="url(#bowTail)" stroke="rgba(90,60,12,0.35)" stroke-width="1.5"/>
+      <path d="M192 148 C226 188, 252 228, 288 256 L252 242 L244 268 C218 232, 198 192, 180 156 Z" fill="url(#bowTail)" stroke="rgba(90,60,12,0.35)" stroke-width="1.5"/>
+      <path d="M174 134 C122 68, 26 60, 22 118 C18 176, 118 168, 174 142 Z" fill="url(#bowGoldL)" stroke="rgba(90,60,12,0.35)" stroke-width="1.5"/>
+      <path d="M160 135 C120 96, 62 96, 56 122 C52 146, 116 146, 160 138 Z" fill="rgba(59,11,22,0.3)" />
+      <path d="M186 134 C238 68, 334 60, 338 118 C342 176, 242 168, 186 142 Z" fill="url(#bowGoldR)" stroke="rgba(90,60,12,0.35)" stroke-width="1.5"/>
+      <path d="M200 135 C240 96, 298 96, 304 122 C308 146, 244 146, 200 138 Z" fill="rgba(59,11,22,0.3)" />
+    </svg>
+
+    <div class="seal-stage">
+      <button id="unbox-btn" type="button" aria-label="Tap to unbox Arty Hinu">
+        <span class="seal-wave" aria-hidden="true"></span>
+        <span class="seal-wave w2" aria-hidden="true"></span>
+        <div class="seal-disc">
+          <span class="font-display text-4xl sm:text-5xl font-bold leading-none">A</span>
+          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] font-extrabold mt-1">Open Gift</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="intro-cta-label">
+      <p class="text-ivory font-display italic text-xl sm:text-2xl tracking-wide drop-shadow-lg px-5 py-1.5 rounded-full bg-velvet/45 backdrop-blur-sm border border-gold/25">
+        Tap the seal to unbox Arty Hinu
+      </p>
+    </div>
+
+    <button id="skip-intro-btn" type="button" class="px-4 py-1.5 rounded-full border border-gold/40 bg-velvet/50 text-ivory/90 text-[11px] font-semibold hover:border-gold hover:text-gold backdrop-blur-sm">
+      Skip &rarr;
+    </button>
+  </div>
+
+  <canvas id="burst-confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Single-Row Responsive Navigation -->
+  <header id="site-nav" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-full bg-olive text-ivory font-display font-semibold text-sm flex items-center justify-center">A</span>
+        <span class="leading-none">
+          <span class="block font-display text-base sm:text-lg font-semibold text-ink">Arty Hinu</span>
+          <span class="hidden sm:block text-[9px] uppercase tracking-[0.22em] text-olive font-semibold">Kozhikode · Est. 2019</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/80">
+        <a href="#fan-deck" class="hover:text-burgundy transition-colors">Showcase</a>
+        <a href="#collections" class="hover:text-burgundy transition-colors">Products</a>
+        <a href="#quote-builder" class="hover:text-burgundy transition-colors">Custom Quote</a>
+        <a href="#story" class="hover:text-burgundy transition-colors">Story</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="replay-box-btn" type="button" title="Replay luxury gift box intro"
+                class="hidden sm:inline-flex px-3 py-1.5 rounded-full border border-ink/20 text-[11px] font-semibold text-ink/80 hover:border-burgundy hover:text-burgundy transition-colors">
+          Replay Intro
+        </button>
+        <a href="https://wa.me/919526050188?text=Hi%20Arty%20Hinu!%20I%E2%80%99d%20love%20to%20order%20custom%20gifts." target="_blank" rel="noopener noreferrer"
+           class="px-3.5 sm:px-4 py-2 rounded-full bg-burgundy text-ivory text-xs font-semibold hover:bg-oxblood transition-colors whitespace-nowrap">
+          WhatsApp
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden p-2 rounded-lg text-ink hover:bg-linen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-lg border-b border-ink/10 px-5 pb-4 pt-1">
+      <div class="flex flex-col gap-2.5 text-sm font-medium">
+        <a href="#fan-deck" class="mobile-link py-1 hover:text-burgundy">Showcase</a>
+        <a href="#collections" class="mobile-link py-1 hover:text-burgundy">Products &amp; ₹25 Favors</a>
+        <a href="#quote-builder" class="mobile-link py-1 hover:text-burgundy">Custom Quote</a>
+        <a href="#story" class="mobile-link py-1 hover:text-burgundy">Story &amp; Contact</a>
+        <button id="replay-box-mobile" type="button" class="text-left py-1 text-burgundy font-semibold">Replay Gift Box Intro</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ACT 1: TYPOGRAPHY SANDWICH & FLOATING PARALLAX HERO ============ -->
+  <section id="top" class="relative min-h-[100svh] flex flex-col justify-between pt-20 sm:pt-24 pb-12 px-4 sm:px-8 overflow-x-clip bg-ivory">
+    <div id="hero-orb-1" class="absolute w-64 h-64 rounded-full bg-plum/15 blur-3xl top-20 -left-12 pointer-events-none" aria-hidden="true"></div>
+    <div id="hero-orb-2" class="absolute w-72 h-72 rounded-full bg-burgundy/12 blur-3xl bottom-12 -right-12 pointer-events-none" aria-hidden="true"></div>
+    <canvas id="hero-particles" aria-hidden="true"></canvas>
+
+    <div class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted relative z-20">
+      <span>Kozhikode, Kerala · Pan-India Delivery</span>
+      <span class="flex items-center gap-1.5 font-semibold text-burgundy">
+        <span class="w-1.5 h-1.5 rounded-full bg-olive"></span>
+        Custom Chocolate Favors from ₹25/-
+      </span>
+    </div>
+
+    <div class="relative max-w-7xl w-full mx-auto flex-1 flex flex-col items-center justify-center py-6 sm:py-10">
+      <!-- Giant Display Type BEHIND the floating hero hamper -->
+      <h1 id="hero-title" class="hero-giant text-center relative z-10 pointer-events-none" aria-label="Arty Hinu">
+        <span class="char-pop" style="transition-delay:0.04s">A</span><span class="char-pop" style="transition-delay:0.10s">R</span><span class="char-pop" style="transition-delay:0.16s">T</span><span class="char-pop" style="transition-delay:0.22s">Y</span><span class="italic font-normal text-ink/90"><span class="char-pop" style="transition-delay:0.30s">H</span><span class="char-pop" style="transition-delay:0.36s">I</span><span class="char-pop" style="transition-delay:0.42s">N</span><span class="char-pop" style="transition-delay:0.48s">U</span></span>
+      </h1>
+
+      <!-- Floating Hero Hamper IN FRONT of giant type -->
+      <div id="hero-float" class="relative z-20 -mt-8 sm:-mt-16 md:-mt-24 w-full max-w-[330px] sm:max-w-[500px] md:max-w-[650px]">
+        <div class="hero-float-inner sheen-sweep hero-box-img rounded-2xl bg-linen border-2 border-ivory">
+          <img src="images/hero-hamper.jpg"
+               alt="Arty Hinu luxury matte black hamper filled with gold truffles and velvet burgundy bows"
+               class="w-full h-auto block object-cover aspect-[16/9]" />
+        </div>
+        <div id="hero-badge-left" class="hero-badge-float hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-ivory/95 backdrop-blur-md border border-gold/50 shadow-xl absolute -left-5 top-8 z-30">
+          <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+          <span class="text-[11px] font-bold text-burgundy tracking-wide">₹25/- Photo Bars</span>
+        </div>
+        <div id="hero-badge-right" class="hero-badge-float alt hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-velvet/95 backdrop-blur-md border border-gold/40 shadow-xl absolute -right-5 bottom-8 z-30 text-ivory">
+          <span class="text-gold spin-slow text-xs">✦</span>
+          <span class="text-[11px] font-semibold tracking-wide">212K+ Celebrations</span>
+        </div>
+      </div>
+
+      <div class="w-full max-w-5xl mx-auto mt-7 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 items-end relative z-20">
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Personalized <strong class="text-ink">₹25 Kitkat &amp; ₹20 homemade chocolates</strong>, <strong class="text-ink">₹7 candy &amp; return gifts</strong>, <strong class="text-ink">10-pic photo albums</strong>, and <strong class="text-ink">customized gift hampers</strong>—crafted by hand for 212K+ followers.
+        </p>
+        <div class="flex flex-wrap md:justify-end gap-2.5">
+          <a href="#collections" class="mag-btn px-5 sm:px-6 py-3 rounded-full bg-ink text-ivory text-xs sm:text-sm font-semibold hover:bg-burgundy">
+            Shop Products
+          </a>
+          <a href="#quote-builder" class="mag-btn px-5 sm:px-6 py-3 rounded-full border border-ink/25 text-ink text-xs sm:text-sm font-semibold hover:border-burgundy hover:text-burgundy">
+            Custom Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCROLL-LINKED GOLD RIBBON MARQUEE (Short #3Xplx8-ZbqM) ============ -->
+  <div class="relative z-30 overflow-x-clip py-2">
+    <div class="ribbon-track bg-burgundy text-gold py-3.5 sm:py-4 border-y border-gold/35 -rotate-1 scale-[1.03] shadow-xl">
+      <div id="ribbon-1" class="ribbon-inner font-display italic text-lg sm:text-2xl tracking-wide">
+        <span>Custom Photo Chocolates · ₹25/-</span><span class="spin-slow">✦</span>
+        <span>Big Kitkat/Galaxy · ₹250</span><span class="spin-slow">✦</span>
+        <span>Candy &amp; Return Gifts · from ₹7</span><span class="spin-slow">✦</span>
+        <span>10-Pic Photo Albums · from ₹150</span><span class="spin-slow">✦</span>
+        <span>Gift Hampers · ₹899–₹1,799</span><span class="spin-slow">✦</span>
+        <span>Custom Photo Chocolates · ₹25/-</span><span class="spin-slow">✦</span>
+        <span>Big Kitkat/Galaxy · ₹250</span><span class="spin-slow">✦</span>
+        <span>Candy &amp; Return Gifts · from ₹7</span><span class="spin-slow">✦</span>
+      </div>
+    </div>
+    <div class="ribbon-track bg-olive text-ivory py-2.5 sm:py-3 border-y border-ivory/25 rotate-1 scale-[1.03] -mt-2 shadow-lg">
+      <div id="ribbon-2" class="ribbon-inner text-xs sm:text-sm uppercase tracking-[0.22em] font-semibold">
+        <span>Handcrafted in Kozhikode Since 2019</span><span>◆</span>
+        <span>Pan-India Express Dispatch</span><span>◆</span>
+        <span>50–500+ Bulk Celebration Runs</span><span>◆</span>
+        <span>@arty_hinu · 212K+ Followers</span><span>◆</span>
+        <span>Handcrafted in Kozhikode Since 2019</span><span>◆</span>
+        <span>Pan-India Express Dispatch</span><span>◆</span>
+        <span>50–500+ Bulk Celebration Runs</span><span>◆</span>
+        <span>@arty_hinu · 212K+ Followers</span><span>◆</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ VERIFIED MILESTONE METRICS (ROLLING COUNT-UP) ============ -->
+  <section id="metrics-strip" class="bg-linen border-b border-ink/10 py-10 sm:py-12 px-4 sm:px-8 relative z-20">
+    <div class="max-w-5xl mx-auto grid grid-cols-3 gap-4 sm:gap-8 text-center">
+      <div class="reveal-el">
+        <div class="font-display text-3xl sm:text-5xl font-semibold text-burgundy tabular-nums" data-countup="2019" data-start="1995" data-plain="true">2019</div>
+        <p class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted font-semibold">Founded · Mar 15</p>
+      </div>
+      <div class="reveal-el border-x border-ink/10 px-2" style="transition-delay: 90ms;">
+        <div class="font-display text-3xl sm:text-5xl font-semibold text-burgundy tabular-nums" data-countup="212" data-suffix="K+">212K+</div>
+        <p class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted font-semibold">Instagram Community</p>
+      </div>
+      <div class="reveal-el" style="transition-delay: 180ms;">
+        <div class="font-display text-3xl sm:text-5xl font-semibold text-burgundy tabular-nums" data-countup="3300" data-suffix="+" data-comma="true">3,300+</div>
+        <p class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.18em] text-muted font-semibold">Posts &amp; Custom Orders</p>
+      </div>
+    </div>
+    <div class="max-w-4xl mx-auto mt-8 metrics-draw-line reveal-el"></div>
+  </section>
+
+  <!-- ============ SCROLL-SKEW EDITORIAL FILMSTRIP MARQUEE ============ -->
+  <div id="filmstrip-wrap" class="filmstrip-wrap" aria-label="Arty Hinu gallery preview">
+    <div id="filmstrip-track" class="filmstrip-track">
+      <div class="filmstrip-tile" data-open-id="chocolates"><img src="images/chocolates.jpg" alt="Custom chocolates" /><span class="burst-card-tag">₹25 Chocolates</span></div>
+      <div class="filmstrip-tile" data-open-id="return-boxes"><img src="images/return-boxes.jpg" alt="Candy &amp; return gift favors" /><span class="burst-card-tag">₹7–₹25 Favors</span></div>
+      <div class="filmstrip-tile" data-open-id="pen-box"><img src="images/pen-box.jpg" alt="Big customized chocolate bar" /><span class="burst-card-tag">₹250 Big Bar</span></div>
+      <div class="filmstrip-tile" data-open-id="magazines"><img src="images/magazines.jpg" alt="Customized photo albums" /><span class="burst-card-tag">Albums ₹150+</span></div>
+      <div class="filmstrip-tile" data-open-id="hampers"><img src="images/hampers.jpg" alt="Customized gift hampers" /><span class="burst-card-tag">Hampers ₹899+</span></div>
+      <div class="filmstrip-tile" data-open-id="frames"><img src="images/frames.jpg" alt="Miniature stand &amp; bridal bouquet" /><span class="burst-card-tag">Stands &amp; Gifts</span></div>
+      <div class="filmstrip-tile" data-open-id="hampers"><img src="images/hero-hamper.jpg" alt="Signature hamper" /><span class="burst-card-tag">Signature Box</span></div>
+      <!-- Duplicate track for seamless infinite loop -->
+      <div class="filmstrip-tile" data-open-id="chocolates"><img src="images/chocolates.jpg" alt="Custom chocolates" /><span class="burst-card-tag">₹25 Chocolates</span></div>
+      <div class="filmstrip-tile" data-open-id="return-boxes"><img src="images/return-boxes.jpg" alt="Candy &amp; return gift favors" /><span class="burst-card-tag">₹7–₹25 Favors</span></div>
+      <div class="filmstrip-tile" data-open-id="pen-box"><img src="images/pen-box.jpg" alt="Big customized chocolate bar" /><span class="burst-card-tag">₹250 Big Bar</span></div>
+      <div class="filmstrip-tile" data-open-id="magazines"><img src="images/magazines.jpg" alt="Customized photo albums" /><span class="burst-card-tag">Albums ₹150+</span></div>
+      <div class="filmstrip-tile" data-open-id="hampers"><img src="images/hampers.jpg" alt="Customized gift hampers" /><span class="burst-card-tag">Hampers ₹899+</span></div>
+      <div class="filmstrip-tile" data-open-id="frames"><img src="images/frames.jpg" alt="Miniature stand &amp; bridal bouquet" /><span class="burst-card-tag">Stands &amp; Gifts</span></div>
+      <div class="filmstrip-tile" data-open-id="hampers"><img src="images/hero-hamper.jpg" alt="Signature hamper" /><span class="burst-card-tag">Signature Box</span></div>
+    </div>
+  </div>
+
+  <!-- ============ ACT 2: INTERACTIVE FANNED CARD DECK (Short #RhS-6GCadYE 00:06) ============ -->
+  <section id="fan-deck" class="relative bg-velvet text-ivory pt-24 sm:pt-32 pb-24 sm:pb-32 px-4 sm:px-8 overflow-x-clip">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 reveal-el">
+        <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-3">Real Orders · Handpacked Daily</p>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
+          Gifts that <span class="italic text-gold">fan out</span> into memories.
+        </h2>
+        <p class="mt-5 text-ivory/75 text-sm sm:text-base leading-relaxed">
+          From single personalized engraved wooden pen boxes to hundreds of white gable return-gift boxes tied with burgundy bows—every order is designed, printed, cut, and wrapped by hand in Kozhikode.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <button id="fan-next-btn" type="button" class="mag-btn px-5 py-2.5 rounded-full bg-gold text-velvet text-xs sm:text-sm font-bold hover:bg-ivory">
+            Cycle Cards &rarr;
+          </button>
+          <span id="fan-counter" class="text-xs text-ivory/60 uppercase tracking-[0.16em]">1 / 5 · Tap any card</span>
+        </div>
+      </div>
+
+      <!-- Fanned Stacked Cards (scroll-linked spread + interactive tap cycle) -->
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <div id="fan-stage" class="fan-stage">
+          <!-- Cards populated and driven by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 3: RADIAL CARD MANDALA BURST (Short #RhS-6GCadYE 00:14) ============ -->
+  <section id="burst-section" class="burst-track bg-ivory">
+    <div class="burst-sticky px-4">
+      <!-- Rotating Filigree Ring & Aura Waves -->
+      <div id="burst-ring" class="burst-ring" aria-hidden="true"></div>
+      <div class="burst-aura-wave" aria-hidden="true"></div>
+      <div class="burst-aura-wave delay" aria-hidden="true"></div>
+
+      <!-- Center Headline Stamp -->
+      <div id="burst-center" class="relative z-20 text-center max-w-xs sm:max-w-md pointer-events-none">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-olive font-semibold mb-2">Trusted Across India</p>
+        <div class="font-display text-5xl sm:text-7xl md:text-8xl font-semibold text-burgundy leading-[0.95] tabular-nums" data-countup="212" data-suffix="K+">212K+</div>
+        <p class="font-display italic text-xl sm:text-3xl text-ink mt-1">Celebrations Packed</p>
+        <p class="text-xs sm:text-sm text-muted mt-3">3,300+ custom orders shared on @arty_hinu since March 2019</p>
+      </div>
+
+      <!-- 6 Radiating Product Cards (explode outward on scroll!) -->
+      <div class="burst-card" data-angle="-145" data-dist="1.15">
+        <img src="images/chocolates.jpg" alt="Custom chocolate favors" /><span class="burst-card-tag">₹25 Chocolates</span>
+      </div>
+      <div class="burst-card" data-angle="-90" data-dist="1.05">
+        <img src="images/return-boxes.jpg" alt="Customized candy &amp; return gift favors" /><span class="burst-card-tag">₹7–₹25 Favors</span>
+      </div>
+      <div class="burst-card" data-angle="-35" data-dist="1.15">
+        <img src="images/pen-box.jpg" alt="Big customized Kitkat/Galaxy chocolate" /><span class="burst-card-tag">₹250 Big Bar</span>
+      </div>
+      <div class="burst-card" data-angle="35" data-dist="1.15">
+        <img src="images/magazines.jpg" alt="Customized 10-picture ring album" /><span class="burst-card-tag">Albums ₹150+</span>
+      </div>
+      <div class="burst-card" data-angle="90" data-dist="1.05">
+        <img src="images/hampers.jpg" alt="Customized chocolate &amp; mug hamper" /><span class="burst-card-tag">Hampers ₹899+</span>
+      </div>
+      <div class="burst-card" data-angle="145" data-dist="1.15">
+        <img src="images/frames.jpg" alt="Miniature stand &amp; bridal bouquet" /><span class="burst-card-tag">Stands &amp; Gifts</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 4: FLOATING ANCHOR WITH PROGRESSIVE SHADOW (Short #3AR9UDRYv_E) ============ -->
+  <section id="shadow-stage" class="relative bg-linen py-24 sm:py-32 px-4 sm:px-8 overflow-x-clip">
+    <span class="float-spark text-2xl top-12 left-[8%] spin-slow" data-parallax="0.18">✦</span>
+    <span class="float-spark text-xl bottom-14 right-[10%] spin-slow" data-parallax="-0.14">◆</span>
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 relative flex justify-center">
+        <div id="prog-shadow-el" class="prog-shadow"></div>
+        <div id="prog-float-card" class="sheen-sweep relative z-10 w-full max-w-[460px] rounded-2xl overflow-hidden border-4 border-ivory shadow-2xl" style="will-change: transform;">
+          <img src="images/pen-box.jpg"
+               alt="Big customized Kitkat and Galaxy chocolate bar with ribbon wrap"
+               class="w-full h-auto block aspect-[4/3] object-cover" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 reveal-el">
+        <span class="inline-block px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-[11px] uppercase tracking-[0.18em] font-bold mb-4">Bestseller · MOQ 1</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-ink leading-[1.08]">
+          Big customized <span class="italic text-burgundy">Kitkat / Galaxy</span> chocolate bars.
+        </h2>
+        <p class="mt-4 text-muted text-sm sm:text-base leading-relaxed">
+          Full-size personalized Kitkat or Galaxy chocolate bar (₹250, orig ₹300, MOQ 1)—custom wrapped with your photo, name, and message for birthdays, anniversaries, and quick single-piece gifting.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button type="button" data-open-id="pen-box" class="px-6 py-3 rounded-full bg-burgundy text-ivory text-xs sm:text-sm font-semibold hover:bg-oxblood transition-colors">
+            Enquire for Big Chocolate
+          </button>
+          <a href="#collections" class="px-6 py-3 rounded-full border border-ink/20 text-ink text-xs sm:text-sm font-semibold hover:border-burgundy transition-colors">
+            See All 6 Products
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 5: FULL FILTERABLE REAL PRODUCT CATALOG ============ -->
+  <section id="collections" class="bg-ivory py-24 sm:py-32 px-4 sm:px-8 overflow-x-clip">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-el">
+        <div>
+          <h2 class="font-display text-4xl sm:text-5xl text-ink leading-[1.06]">
+            Every real <span class="italic text-burgundy">Arty Hinu</span> favorite.
+          </h2>
+          <p class="mt-3 text-muted text-sm sm:text-base max-w-xl">
+            From our ₹25 personalized photo chocolates to bulk family celebration boxes. Tap any item to inspect details and launch WhatsApp ordering.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button type="button" class="filter-pill active px-3.5 py-2 rounded-full text-xs font-semibold border border-ink/15 transition-colors" data-filter="all">All (6)</button>
+          <button type="button" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-ink/15 text-ink/80 hover:border-burgundy" data-filter="favors">Return Gifts &amp; ₹25</button>
+          <button type="button" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-ink/15 text-ink/80 hover:border-burgundy" data-filter="keepsakes">Engraved &amp; Frames</button>
+          <button type="button" class="filter-pill px-3.5 py-2 rounded-full text-xs font-semibold border border-ink/15 text-ink/80 hover:border-burgundy" data-filter="hampers">Hampers &amp; Magazines</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- ============ ACT 6: INTERACTIVE WHATSAPP QUOTE BUILDER (WITH LIVE ₹25 CALC!) ============ -->
+  <section id="quote-builder" class="bg-velvet text-ivory py-24 sm:py-32 px-4 sm:px-8 overflow-x-clip">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12 reveal-el">
+        <span class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Custom &amp; Bulk Orders</span>
+        <h2 class="font-display text-4xl sm:text-5xl mt-3 leading-[1.08]">
+          Build your <span class="italic text-gold">WhatsApp</span> quote instantly.
+        </h2>
+        <p class="mt-3 text-ivory/70 text-sm sm:text-base">
+          Select your product, theme, and quantity—for our custom photo mini chocolates, we show the exact starting estimate at <strong class="text-gold">₹25/- per bar</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 bg-[#1F181A] border border-ivory/10 rounded-2xl p-5 sm:p-8 space-y-6">
+          <div>
+            <label for="q-product" class="block text-xs uppercase tracking-[0.16em] text-gold font-semibold mb-2">1. Product</label>
+            <select id="q-product" class="w-full rounded-xl bg-velvet border border-ivory/20 px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold">
+              <option value="Customized Chocolate (Kitkat ₹25 / Homemade ₹20)">Customized Chocolate (Kitkat ₹25 / Homemade ₹20)</option>
+              <option value="Return Gift (₹25) / 1Rs Candy (₹7) / Crayons (₹25) / Scrunchies (₹25)">Return Gift (₹25) / 1Rs Candy (₹7) / Crayons (₹25) / Scrunchies (₹25)</option>
+              <option value="Big Customized Chocolate (Kitkat/Galaxy — ₹250)">Big Customized Chocolate (Kitkat/Galaxy — ₹250)</option>
+              <option value="Customized Photo Album (10 Pics — ₹150 to ₹699)">Customized Photo Album (10 Pics — ₹150 to ₹699)</option>
+              <option value="Customized Gift Hamper (₹899 to ₹1,799)">Customized Gift Hamper (₹899 to ₹1,799)</option>
+              <option value="Miniature Stand (₹150) / Bridal Bouquet (₹599)">Miniature Stand (₹150) / Bridal Bouquet (₹599)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="q-occasion" class="block text-xs uppercase tracking-[0.16em] text-gold font-semibold mb-2">2. Occasion</label>
+              <select id="q-occasion" class="w-full rounded-xl bg-velvet border border-ivory/20 px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold">
+                <option value="1st Birthday / Kids Birthday">1st Birthday / Kids Birthday</option>
+                <option value="Wedding / Nikah">Wedding / Nikah</option>
+                <option value="Engagement / Naming Ceremony">Engagement / Naming Ceremony</option>
+                <option value="Graduation / Teacher's Gift">Graduation / Teacher's Gift</option>
+                <option value="Anniversary / Best Friend">Anniversary / Best Friend</option>
+              </select>
+            </div>
+            <div>
+              <label for="q-date" class="block text-xs uppercase tracking-[0.16em] text-gold font-semibold mb-2">3. Event Date (Optional)</label>
+              <input id="q-date" type="date" class="w-full rounded-xl bg-velvet border border-ivory/20 px-4 py-3 text-sm text-ivory focus:outline-none focus:border-gold" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs uppercase tracking-[0.16em] text-gold font-semibold mb-2.5">4. Theme Color</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" class="swatch-btn active flex items-center gap-2 rounded-xl bg-velvet border border-ivory/15 p-2.5 text-left text-xs" data-theme="Burgundy & Gold">
+                <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg,#6D1B2C 50%,#C9A255 50%);"></span>
+                <span>Burgundy Gold</span>
+              </button>
+              <button type="button" class="swatch-btn flex items-center gap-2 rounded-xl bg-velvet border border-ivory/15 p-2.5 text-left text-xs" data-theme="Royal / Sky Blue">
+                <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg,#1D4E89 50%,#6BB8E8 50%);"></span>
+                <span>Birthday Blue</span>
+              </button>
+              <button type="button" class="swatch-btn flex items-center gap-2 rounded-xl bg-velvet border border-ivory/15 p-2.5 text-left text-xs" data-theme="Cocoa Brown & Cream">
+                <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg,#8D5E5C 50%,#FAF7F2 50%);"></span>
+                <span>Cocoa Cream</span>
+              </button>
+              <button type="button" class="swatch-btn flex items-center gap-2 rounded-xl bg-velvet border border-ivory/15 p-2.5 text-left text-xs" data-theme="Crimson & Sage Green">
+                <span class="w-4 h-4 rounded-full shrink-0" style="background: linear-gradient(135deg,#C43A4B 50%,#5D8C6D 50%);"></span>
+                <span>Crimson Sage</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="q-qty" class="text-xs uppercase tracking-[0.16em] text-gold font-semibold">5. Quantity</label>
+              <span id="q-qty-label" class="font-display text-xl text-ivory">50 pieces</span>
+            </div>
+            <input id="q-qty" type="range" min="1" max="500" step="1" value="50" class="arty-slider" />
+            <div class="flex justify-between text-[11px] text-ivory/45 mt-1">
+              <span>1</span><span>100</span><span>250</span><span>500+</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="q-note" class="block text-xs uppercase tracking-[0.16em] text-gold font-semibold mb-2">6. Name / Message / Delivery City</label>
+            <input id="q-note" type="text" placeholder="e.g., 'Happy Birthday Faiza', deliver to Calicut / Chennai"
+                   class="w-full rounded-xl bg-velvet border border-ivory/20 px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div id="quote-card-shell" class="lg:col-span-5 bg-ivory text-ink rounded-2xl p-6 sm:p-8 shadow-2xl border border-gold/40 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-ink/10 pb-4 mb-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-olive font-bold">Instant Inquiry</p>
+              <h3 class="font-display text-2xl">Arty Hinu Quote</h3>
+            </div>
+            <div id="est-badge" class="text-right">
+              <span class="block text-[10px] uppercase tracking-[0.12em] text-muted">Starting est.</span>
+              <span id="est-price" class="font-display text-xl font-bold text-burgundy">₹1,250</span>
+            </div>
+          </div>
+
+          <pre id="quote-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-ink/85 bg-linen rounded-xl p-4 border border-ink/10"></pre>
+
+          <p id="est-note" class="text-[11px] text-muted mt-3 leading-relaxed">
+            Based on ₹25/- per custom photo mini chocolate bar. Shipping &amp; bulk discounts confirmed directly on WhatsApp.
+          </p>
+
+          <div class="mt-5 flex flex-col gap-2.5">
+            <a id="quote-wa-link" href="https://wa.me/919526050188" target="_blank" rel="noopener noreferrer"
+               class="mag-btn sheen-sweep relative overflow-hidden w-full text-center px-5 py-3.5 rounded-full bg-burgundy text-ivory text-sm font-semibold hover:bg-oxblood shadow-md">
+              Send on WhatsApp (+91 95260 50188)
+            </a>
+            <button id="copy-quote-btn" type="button"
+                    class="w-full px-5 py-2.5 rounded-full border border-ink/20 text-ink text-xs font-semibold hover:border-burgundy hover:text-burgundy transition-colors">
+              Copy Message Text
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VERIFIED FOOTER ============ -->
+  <footer id="story" class="bg-ivory border-t border-ink/10 pt-16 pb-10 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-ink/10">
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-full bg-olive text-ivory font-display font-semibold text-lg flex items-center justify-center">A</span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold leading-none">Arty Hinu</h3>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-olive font-bold mt-1">Founded by Hafna Hinu · @__hafn_a_</p>
+            </div>
+          </div>
+          <p class="text-sm text-muted leading-relaxed max-w-sm">
+            Customized chocolates, return gifts, crayons, scrunchies, 10-picture photo albums, miniature stands, bridal bouquets, and gift hampers—packed with care in Kozhikode (Calicut) for celebrations across India.</p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-burgundy font-bold mb-2">Contact</h4>
+          <p><strong>WhatsApp:</strong> <a href="tel:+919526050188" class="hover:text-burgundy underline decoration-ink/20">+91 95260 50188</a></p>
+          <p><strong>Alternate:</strong> <a href="tel:+917510137022" class="hover:text-burgundy underline decoration-ink/20">+91 75101 37022</a></p>
+          <p><strong>Email:</strong> <a href="mailto:hafnahinu@gmail.com" class="hover:text-burgundy underline decoration-ink/20">hafnahinu@gmail.com</a></p>
+          <p class="text-muted text-xs pt-1">KM House, Keezmaadu, Velliparambu PO, Kozhikode (Calicut) 673008, Kerala</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-burgundy font-bold mb-2">Follow</h4>
+          <a href="https://www.instagram.com/arty_hinu/" target="_blank" rel="noopener noreferrer" class="block hover:text-burgundy">Instagram — @arty_hinu</a>
+          <a href="https://www.youtube.com/@ARTYHINU/shorts" target="_blank" rel="noopener noreferrer" class="block hover:text-burgundy">YouTube — @ARTYHINU</a>
+          <a href="https://wa.link/fm3ha4" target="_blank" rel="noopener noreferrer" class="block hover:text-burgundy">Direct WhatsApp Link</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+        <span>&copy; <span id="year"></span> Arty Hinu (Artsyyhinu). Pan-India shipping from Kerala.</span>
+        <span>All orders confirmed directly on WhatsApp.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-velvet/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-ivory text-ink rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-gold/30 relative">
+      <button id="modal-close" type="button" aria-label="Close" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-ivory/90 text-ink flex items-center justify-center hover:bg-burgundy hover:text-ivory transition-colors shadow text-lg">&times;</button>
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <div class="bg-linen h-56 sm:h-auto">
+          <img id="modal-img" src="" alt="" class="w-full h-full object-cover block" />
+        </div>
+        <div class="p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="modal-tag" class="text-[10px] uppercase tracking-[0.18em] text-burgundy font-bold"></span>
+              <span id="modal-price" class="text-xs font-bold text-olive"></span>
+            </div>
+            <h3 id="modal-title" class="font-display text-2xl mt-1 leading-tight"></h3>
+            <p id="modal-desc" class="text-xs sm:text-sm text-muted mt-2.5 leading-relaxed"></p>
+            <ul id="modal-list" class="mt-4 pt-3 border-t border-ink/10 space-y-1.5 text-xs text-ink/85"></ul>
+          </div>
+          <div class="mt-5 flex flex-col gap-2">
+            <a id="modal-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-full text-center px-5 py-2.5 rounded-full bg-burgundy text-ivory text-xs sm:text-sm font-semibold hover:bg-oxblood transition-colors">Order on WhatsApp</a>
+            <button id="modal-quote-btn" type="button" class="w-full px-5 py-2 rounded-full border border-ink/20 text-xs font-semibold hover:border-burgundy hover:text-burgundy transition-colors">Customize in Quote Builder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] px-5 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        {
+          id: 'chocolates',
+          category: 'favors',
+          tag: 'Customized Chocolates',
+          price: '₹20 – ₹25 / pc',
+          title: 'Customized Chocolates (Kitkat & Homemade)',
+          quoteValue: 'Customized Chocolate (Kitkat ₹25 / Homemade ₹20)',
+          image: 'images/chocolates.jpg',
+          summary: 'Personalized photo wrapper chocolates as listed on LinkHQ: Kitkat at ₹25 (orig ₹35, MOQ 40) and Homemade chocolate at ₹20 (orig ₹25, MOQ 70).',
+          features: ['Kitkat: ₹25 (orig ₹35) · MOQ 40 pcs', 'Homemade: ₹20 (orig ₹25) · MOQ 70 pcs', 'Non-refundable once order is placed']
+        },
+        {
+          id: 'return-boxes',
+          category: 'favors',
+          tag: 'Return Gifts & Kids',
+          price: '₹7 – ₹25 / pc',
+          title: '1Rs Candy, Return Gifts, Crayons & Scrunchies',
+          quoteValue: 'Return Gift (₹25) / 1Rs Candy (₹7) / Crayons (₹25) / Scrunchies (₹25)',
+          image: 'images/return-boxes.jpg',
+          summary: 'Event favors & kids add-ons from LinkHQ: Customized 1Rs Candy ₹7 (orig ₹10, MOQ 50), Return gift ₹25 (orig ₹30), Customized Crayons ₹25 (orig ₹35, MOQ 10), and Scrunchies ₹25.',
+          features: ['1Rs Candy: ₹7 (orig ₹10) · MOQ 50 pcs', 'Customized Crayons: ₹25 (orig ₹35) · MOQ 10 pcs', 'Return gift ₹25 (orig ₹30) · Scrunchies ₹25']
+        },
+        {
+          id: 'pen-box',
+          category: 'favors',
+          tag: 'Single Piece · MOQ 1',
+          price: '₹250 (orig ₹300)',
+          title: 'Big Customized Chocolate (Kitkat/Galaxy)',
+          quoteValue: 'Big Customized Chocolate (Kitkat/Galaxy — ₹250)',
+          image: 'images/pen-box.jpg',
+          summary: 'Full-size personalized Kitkat or Galaxy chocolate bar with custom photo, name, and ribbon-wrapped presentation. Minimum order quantity is just 1 piece.',
+          features: ['Live LinkHQ price: ₹250 (orig ₹300)', 'Choice of Kitkat or Galaxy · MOQ 1', 'Non-refundable once order is placed']
+        },
+        {
+          id: 'magazines',
+          category: 'keepsakes',
+          tag: 'Photo Albums · 10 Pics',
+          price: '₹150 – ₹699',
+          title: 'Customized Photo Albums (10 Pictures)',
+          quoteValue: 'Customized Photo Album (10 Pics — ₹150 to ₹699)',
+          image: 'images/magazines.jpg',
+          summary: 'Complete LinkHQ album lineup (all 10 pictures): Ring Album ₹150 (orig ₹200), 4×4 inch ₹250, 4×6 inch ₹299 (orig ₹399), 5×5 inch ₹399 (orig ₹499), A5 ₹599, and A4 ₹699 (orig ₹799).',
+          features: ['Ring ₹150 · 4×4″ ₹250 · 4×6″ ₹299 (orig ₹399)', '5×5″ ₹399 (orig ₹499) · A5 ₹599 · A4 ₹699 (orig ₹799)', 'All sizes include 10 customized pictures']
+        },
+        {
+          id: 'hampers',
+          category: 'hampers',
+          tag: 'Gift Hampers',
+          price: '₹899 – ₹1,799',
+          title: 'Customized Gift Hampers',
+          quoteValue: 'Customized Gift Hamper (₹899 to ₹1,799)',
+          image: 'images/hampers.jpg',
+          summary: 'All 5 LinkHQ hamper combos: 15 small chocolates ₹899; 1 big + 10 small chocolates + flowers ₹1,299 (orig ₹1,500); 1 mug + 15 chocolates ₹1,499 (orig ₹1,799) & ₹1,699 (orig ₹2,000); 4×6 frame + 10 small + 1 big chocolate ₹1,799 (orig ₹1,999).',
+          features: ['15 small chocs ₹899 · Big + 10 + flowers ₹1,299', '1 mug + 15 chocs: ₹1,499 & ₹1,699 options', '4×6″ frame + 10 small + 1 big choc: ₹1,799 (orig ₹1,999)']
+        },
+        {
+          id: 'frames',
+          category: 'keepsakes',
+          tag: 'Other Products',
+          price: '₹150 – ₹599',
+          title: 'Miniature Stand & Bridal Bouquet',
+          quoteValue: 'Miniature Stand (₹150) / Bridal Bouquet (₹599)',
+          image: 'images/frames.jpg',
+          summary: 'Keepsake and wedding picks from LinkHQ: single-picture Miniature stand at ₹150 and handcrafted Bridal bouquet at ₹599.',
+          features: ['Miniature stand (single picture): ₹150', 'Bridal bouquet: ₹599', 'Non-refundable once order is placed']
+        }
+      ];
+
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      // ================= GIFT BOX UNBOXING INTRO =================
+      const intro = document.getElementById('gift-intro');
+      const unboxBtn = document.getElementById('unbox-btn');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const confettiCanvas = document.getElementById('burst-confetti-canvas');
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+      let confettiPieces = [];
+      let confettiRaf = null;
+
+      function sizeConfettiCanvas() {
+        if (!confettiCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = window.innerWidth * dpr;
+        confettiCanvas.height = window.innerHeight * dpr;
+        if (confettiCtx) confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      sizeConfettiCanvas();
+
+      function stepConfetti() {
+        if (!confettiCtx || !confettiCanvas) return;
+        confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        confettiPieces = confettiPieces.filter(p => p.life > 0);
+        confettiPieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+          confettiCtx.save();
+          confettiCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+        });
+        if (confettiPieces.length > 0) {
+          confettiRaf = requestAnimationFrame(stepConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          confettiRaf = null;
+        }
+      }
+
+      function fireConfetti() {
+        if (prefersReducedMotion || !confettiCtx) return;
+        const colors = ['#C9A255', '#F4DF9F', '#6D1B2C', '#FAF7F2', '#7A5B87'];
+        const count = window.innerWidth < 640 ? 46 : 84;
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3.5 + Math.random() * (window.innerWidth < 640 ? 8 : 13);
+          confettiPieces.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.5,
+            gravity: 0.22 + Math.random() * 0.12,
+            w: 6 + Math.random() * 6,
+            h: 8 + Math.random() * 8,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.26,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.008,
+            color: colors[i % colors.length]
+          });
+        }
+        if (!confettiRaf) confettiRaf = requestAnimationFrame(stepConfetti);
+      }
+
+      // Lightweight Gold-Dust Particle Fields (Hero + Unboxing Intro)
+      function initGoldDust(canvasId, colorHex, countDesktop, countMobile) {
+        const cv = document.getElementById(canvasId);
+        if (!cv || prefersReducedMotion) return;
+        const ctx = cv.getContext('2d');
+        if (!ctx) return;
+        let w = 0, h = 0, pts = [];
+        let mouseX = -9999, mouseY = -9999;
+
+        function resize() {
+          const rect = cv.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(1, rect.width);
+          h = Math.max(1, rect.height);
+          cv.width = w * dpr;
+          cv.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const n = window.innerWidth < 640 ? countMobile : countDesktop;
+          pts = Array.from({ length: n }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1.1 + Math.random() * 2.4,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: -0.18 - Math.random() * 0.32,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.22 + Math.random() * 0.52
+          }));
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+        if (window.matchMedia('(pointer: fine)').matches) {
+          cv.parentElement.addEventListener('mousemove', (e) => {
+            const rect = cv.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+          }, { passive: true });
+          cv.parentElement.addEventListener('mouseleave', () => { mouseX = -9999; mouseY = -9999; });
+        }
+
+        function draw(t) {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            const dx = p.x - mouseX;
+            const dy = p.y - mouseY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 9000 && distSq > 1) {
+              const f = (1 - Math.sqrt(distSq) / 95) * 0.7;
+              p.x += (dx / Math.sqrt(distSq)) * f;
+              p.y += (dy / Math.sqrt(distSq)) * f;
+            }
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+            const twinkle = 0.55 + 0.45 * Math.sin(t * 0.0022 + p.phase);
+            ctx.globalAlpha = p.alpha * twinkle;
+            ctx.fillStyle = colorHex;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
+
+      initGoldDust('intro-particles', '#F4DF9F', 34, 16);
+      initGoldDust('hero-particles', '#C9A255', 42, 18);
+
+      let introTimers = [];
+      function clearIntroTimers() {
+        introTimers.forEach(t => clearTimeout(t));
+        introTimers = [];
+      }
+
+      function finishIntroReveal() {
+        intro.classList.add('opened');
+        document.body.classList.remove('box-locked');
+        document.body.classList.add('hero-revealed');
+      }
+
+      function openGiftBox() {
+        if (!intro || intro.classList.contains('opened') || intro.classList.contains('opening')) return;
+        if (prefersReducedMotion) {
+          finishIntroReveal();
+          return;
+        }
+        clearIntroTimers();
+        // Beat 1: Bow unravels + seal pops + golden seam flash + confetti burst
+        intro.classList.add('opening');
+        fireConfetti();
+
+        // Beat 2: Lids split apart to unveil hero split-letter cascade
+        introTimers.push(setTimeout(() => {
+          finishIntroReveal();
+        }, 580));
+      }
+
+      function skipIntro() {
+        if (!intro) return;
+        clearIntroTimers();
+        finishIntroReveal();
+      }
+
+      function replayGiftBox() {
+        if (!intro) return;
+        clearIntroTimers();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        document.body.classList.remove('hero-revealed');
+        intro.classList.remove('opened', 'opening');
+        document.body.classList.add('box-locked');
+      }
+
+      unboxBtn.addEventListener('click', openGiftBox);
+      intro.addEventListener('click', (e) => {
+        if (e.target.closest('#skip-intro-btn')) return;
+        if (e.target.closest('.box-lid-half')) openGiftBox();
+      });
+      const skipIntroBtn = document.getElementById('skip-intro-btn');
+      if (skipIntroBtn) skipIntroBtn.addEventListener('click', skipIntro);
+      document.getElementById('replay-box-btn').addEventListener('click', replayGiftBox);
+      document.getElementById('replay-box-mobile').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+        replayGiftBox();
+      });
+
+      // ================= INTERACTIVE FANNED CARD DECK =================
+      const fanStage = document.getElementById('fan-stage');
+      const fanCounter = document.getElementById('fan-counter');
+      const fanItems = PRODUCTS.slice(0, 5);
+      let fanActive = 0;
+      let fanSpread = 0;
+
+      fanItems.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'fan-card';
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.title}" />
+          <div class="fan-card-label">
+            <span class="block text-[9px] uppercase tracking-[0.18em] text-gold font-bold">${p.price}</span>
+            <span class="block font-display text-sm sm:text-base leading-tight mt-0.5">${p.title}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (idx === fanActive) openModal(p.id);
+          else { fanActive = idx; layoutFan(); }
+        });
+        fanStage.appendChild(card);
+      });
+
+      function layoutFan() {
+        const cards = fanStage.querySelectorAll('.fan-card');
+        const isMobile = window.innerWidth < 640;
+        const spreadMult = 1 + fanSpread * (isMobile ? 0.35 : 0.65);
+        cards.forEach((card, i) => {
+          let offset = i - fanActive;
+          if (offset > 2) offset -= fanItems.length;
+          if (offset < -2) offset += fanItems.length;
+          const abs = Math.abs(offset);
+          const x = offset * (isMobile ? 38 : 68) * spreadMult;
+          const y = abs * (isMobile ? 12 : 18);
+          const rot = offset * (isMobile ? 7.5 : 10) * (1 + fanSpread * 0.25);
+          const scale = 1 - abs * 0.085;
+          card.style.zIndex = String(10 - abs);
+          card.style.opacity = String(abs > 2 ? 0 : 1 - abs * 0.14);
+          card.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        });
+        fanCounter.textContent = `${fanActive + 1} / ${fanItems.length} · Tap front card to view`;
+      }
+
+      document.getElementById('fan-next-btn').addEventListener('click', () => {
+        fanActive = (fanActive + 1) % fanItems.length;
+        layoutFan();
+      });
+
+      // ================= RENDER CATALOG =================
+      let activeFilter = 'all';
+      function renderCatalog() {
+        const grid = document.getElementById('catalog-grid');
+        const items = activeFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeFilter);
+        grid.innerHTML = items.map((p, idx) => `
+          <article class="card-lift stagger-card bg-linen/65 rounded-2xl overflow-hidden border border-ink/10 cursor-pointer flex flex-col" style="transition-delay: ${idx * 75}ms;" data-open-id="${p.id}">
+            <div class="relative aspect-[4/3] overflow-hidden bg-linen">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover block" />
+              <div class="card-glare" aria-hidden="true"></div>
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ivory/95 text-burgundy text-[11px] font-bold shadow-sm">${p.price}</span>
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-olive font-bold">${p.tag}</span>
+                <h3 class="font-display text-xl sm:text-2xl mt-1 text-ink leading-tight">${p.title}</h3>
+                <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">${p.summary}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ink/10 flex items-center justify-between text-xs font-semibold text-burgundy">
+                <span>View Details &amp; Order</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => openModal(el.getAttribute('data-open-id')));
+        });
+        requestAnimationFrame(() => {
+          grid.querySelectorAll('.stagger-card').forEach(el => el.classList.add('in'));
+        });
+      }
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCatalog();
+        });
+      });
+
+      // ================= MODAL =================
+      const modal = document.getElementById('product-modal');
+      let modalProduct = null;
+      function openModal(id) {
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        modalProduct = p;
+        document.getElementById('modal-img').src = p.image;
+        document.getElementById('modal-img').alt = p.title;
+        document.getElementById('modal-tag').textContent = p.tag;
+        document.getElementById('modal-price').textContent = p.price;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-desc').textContent = p.summary;
+        document.getElementById('modal-list').innerHTML = p.features.map(f => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-olive shrink-0"></span><span>${f}</span></li>`).join('');
+        document.getElementById('modal-wa').href = 'https://wa.me/919526050188?text=' + encodeURIComponent(`Hi Arty Hinu! I'm interested in "${p.title}" (${p.price}). Could you share more details?`);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.querySelectorAll('section#shadow-stage [data-open-id]').forEach(el => {
+        el.addEventListener('click', () => openModal(el.getAttribute('data-open-id')));
+      });
+      document.getElementById('modal-quote-btn').addEventListener('click', () => {
+        if (modalProduct) {
+          document.getElementById('q-product').value = modalProduct.quoteValue;
+          updateQuote();
+        }
+        closeModal();
+        document.getElementById('quote-builder').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // ================= QUOTE BUILDER WITH ₹25 LIVE MATH =================
+      let selectedTheme = 'Burgundy & Gold';
+      const qProduct = document.getElementById('q-product');
+      const qOccasion = document.getElementById('q-occasion');
+      const qDate = document.getElementById('q-date');
+      const qQty = document.getElementById('q-qty');
+      const qQtyLabel = document.getElementById('q-qty-label');
+      const qNote = document.getElementById('q-note');
+      const quotePreview = document.getElementById('quote-preview');
+      const quoteWaLink = document.getElementById('quote-wa-link');
+      const estPrice = document.getElementById('est-price');
+      const estNote = document.getElementById('est-note');
+
+      let displayedTotal = 1250;
+      let priceRaf = null;
+      function animateQuotePrice(target, suffix) {
+        if (prefersReducedMotion || target === displayedTotal) {
+          displayedTotal = target;
+          estPrice.textContent = '₹' + target.toLocaleString('en-IN') + suffix;
+          return;
+        }
+        const start = displayedTotal;
+        const t0 = performance.now();
+        const dur = 240;
+        if (priceRaf) cancelAnimationFrame(priceRaf);
+        estPrice.classList.add('bump');
+        setTimeout(() => estPrice.classList.remove('bump'), 180);
+        function step(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(start + (target - start) * eased);
+          estPrice.textContent = '₹' + val.toLocaleString('en-IN') + suffix;
+          if (p < 1) {
+            priceRaf = requestAnimationFrame(step);
+          } else {
+            displayedTotal = target;
+            priceRaf = null;
+          }
+        }
+        priceRaf = requestAnimationFrame(step);
+      }
+
+      function updateQuote() {
+        const qty = Number(qQty.value || 1);
+        qQtyLabel.textContent = qty === 1 ? '1 piece' : (qty >= 500 ? '500+ pieces' : `${qty} pieces`);
+        const isChoc = qProduct.value.includes('₹25');
+        if (isChoc) {
+          const targetTotal = qty * 25;
+          animateQuotePrice(targetTotal, qty >= 500 ? '+' : '');
+          estNote.textContent = 'Based on verified ₹25/- per custom photo mini chocolate bar. Delivery charges confirmed on WhatsApp.';
+        } else {
+          if (priceRaf) { cancelAnimationFrame(priceRaf); priceRaf = null; }
+          estPrice.textContent = 'Custom Quote';
+          estNote.textContent = 'Final pricing depends on box contents, engraving details, and shipping city.';
+        }
+
+        const lines = [
+          'Hi Arty Hinu! I would like to order:',
+          `• Product: ${qProduct.value}`,
+          `• Occasion: ${qOccasion.value}`,
+          `• Theme: ${selectedTheme}`,
+          `• Quantity: ${qty >= 500 ? '500+' : qty} ${qty === 1 ? 'piece' : 'pieces'}`
+        ];
+        if (isChoc) lines.push(`• Est. Total: ₹${(qty * 25).toLocaleString('en-IN')}${qty >= 500 ? '+' : ''} (excl. shipping)`);
+        if (qDate.value) lines.push(`• Event Date: ${qDate.value}`);
+        if (qNote.value.trim()) lines.push(`• Details: ${qNote.value.trim()}`);
+        const msg = lines.join('\n');
+        quotePreview.textContent = msg;
+        quoteWaLink.href = 'https://wa.me/919526050188?text=' + encodeURIComponent(msg);
+      }
+
+      [qProduct, qOccasion, qDate, qQty, qNote].forEach(el => {
+        el.addEventListener('input', updateQuote);
+        el.addEventListener('change', updateQuote);
+      });
+      document.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedTheme = btn.getAttribute('data-theme');
+          if (quoteCardShell) {
+            const glows = {
+              'Burgundy & Gold': '0 26px 70px -18px rgba(109,27,44,0.55)',
+              'Royal / Sky Blue': '0 26px 70px -18px rgba(29,78,137,0.52)',
+              'Cocoa Brown & Cream': '0 26px 70px -18px rgba(141,94,92,0.50)',
+              'Crimson & Sage Green': '0 26px 70px -18px rgba(93,140,109,0.50)'
+            };
+            quoteCardShell.style.boxShadow = glows[selectedTheme] || '';
+          }
+          updateQuote();
+        });
+      });
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('opacity-0');
+        t.classList.add('opacity-100');
+        setTimeout(() => { t.classList.remove('opacity-100'); t.classList.add('opacity-0'); }, 2400);
+      }
+      document.getElementById('copy-quote-btn').addEventListener('click', () => {
+        const txt = quotePreview.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Message copied! Ready to send on WhatsApp.')).catch(fallback);
+        } else fallback();
+        function fallback() {
+          const ta = document.createElement('textarea');
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('Message copied!'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+
+      // Mobile menu
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      }));
+
+      // Reveal observer
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-el').forEach(el => obs.observe(el));
+
+      // ================= UNMISTAKABLE 60FPS SCROLL PARALLAX ENGINE =================
+      const progressBar = document.getElementById('scroll-progress');
+      const siteNav = document.getElementById('site-nav');
+      const heroTitle = document.getElementById('hero-title');
+      const heroFloat = document.getElementById('hero-float');
+      const heroOrb1 = document.getElementById('hero-orb-1');
+      const heroOrb2 = document.getElementById('hero-orb-2');
+      const ribbon1 = document.getElementById('ribbon-1');
+      const ribbon2 = document.getElementById('ribbon-2');
+      const burstRing = document.getElementById('burst-ring');
+      const heroBadgeLeft = document.getElementById('hero-badge-left');
+      const heroBadgeRight = document.getElementById('hero-badge-right');
+      const filmstripTrack = document.getElementById('filmstrip-track');
+      const quoteCardShell = document.getElementById('quote-card-shell');
+      const cursorAura = document.getElementById('cursor-aura');
+      let lastScrollY = window.scrollY || 0;
+      let scrollVel = 0;
+      const fanSection = document.getElementById('fan-deck');
+      const burstSection = document.getElementById('burst-section');
+      const burstCards = document.querySelectorAll('.burst-card');
+      const burstCenter = document.getElementById('burst-center');
+      const shadowStage = document.getElementById('shadow-stage');
+      const progFloatCard = document.getElementById('prog-float-card');
+      const progShadowEl = document.getElementById('prog-shadow-el');
+
+      let px = 0, py = 0;
+      if (window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('mousemove', (e) => {
+          px = (e.clientX / window.innerWidth - 0.5) * 18;
+          py = (e.clientY / window.innerHeight - 0.5) * 12;
+        }, { passive: true });
+      }
+
+      function animateScroll() {
+        const y = window.scrollY || 0;
+        const vh = window.innerHeight || 800;
+        const vw = window.innerWidth || 1200;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        progressBar.style.width = ((y / maxScroll) * 100).toFixed(2) + '%';
+
+        if (y > 32) siteNav.classList.add('scrolled');
+        else siteNav.classList.remove('scrolled');
+
+        // 1. Hero bold typography-sandwich parallax
+        if (y < vh * 1.6) {
+          heroTitle.style.transform = `translate3d(0, ${(y * 0.34).toFixed(1)}px, 0) scale(${Math.max(0.8, 1 - y * 0.00028).toFixed(3)})`;
+          heroTitle.style.opacity = String(Math.max(0.1, 1 - y / (vh * 0.95)).toFixed(3));
+          heroFloat.style.transform = `translate3d(${px.toFixed(1)}px, ${(-y * 0.18 + py).toFixed(1)}px, 0) rotate(${(-y * 0.012).toFixed(2)}deg) scale(${(1 + Math.min(0.08, y * 0.00012)).toFixed(3)})`;
+          heroOrb1.style.transform = `translate3d(${(y * 0.1).toFixed(1)}px, ${(-y * 0.28).toFixed(1)}px, 0)`;
+          heroOrb2.style.transform = `translate3d(${(-y * 0.08).toFixed(1)}px, ${(y * 0.22).toFixed(1)}px, 0)`;
+        }
+
+        // 2. Horizontal scroll-linked satin ribbon marquee
+        ribbon1.style.transform = `translate3d(${(-(y * 0.38) % 900).toFixed(1)}px, 0, 0)`;
+        if (ribbon2) ribbon2.style.transform = `translate3d(${((y * 0.30 - 600) % 900).toFixed(1)}px, 0, 0)`;
+        if (heroBadgeLeft) heroBadgeLeft.style.transform = `translate3d(${(px * 0.6).toFixed(1)}px, ${(-y * 0.28 + py * 0.5).toFixed(1)}px, 0)`;
+        if (heroBadgeRight) heroBadgeRight.style.transform = `translate3d(${(-px * 0.7).toFixed(1)}px, ${(-y * 0.12 - py * 0.6).toFixed(1)}px, 0)`;
+
+        // Scroll velocity skew on filmstrip marquee
+        scrollVel = scrollVel * 0.82 + (y - lastScrollY) * 0.18;
+        lastScrollY = y;
+        if (filmstripTrack && !prefersReducedMotion) {
+          const skew = Math.max(-6, Math.min(6, scrollVel * 0.22));
+          filmstripTrack.style.transform = `skewX(${skew.toFixed(2)}deg)`;
+        }
+
+        // Parallax sparkles
+        document.querySelectorAll('.float-spark').forEach(sp => {
+          const rate = parseFloat(sp.getAttribute('data-parallax') || '0.15');
+          sp.style.transform = `translate3d(0, ${(y * rate).toFixed(1)}px, 0)`;
+        });
+
+        // 3. Fanned card deck spread progress
+        const fr = fanSection.getBoundingClientRect();
+        const fp = Math.max(0, Math.min(1, (vh - fr.top) / (vh * 0.95)));
+        if (Math.abs(fp - fanSpread) > 0.005) {
+          fanSpread = fp;
+          layoutFan();
+        }
+
+        // 4. Radial Card Mandala Burst (Short #RhS-6GCadYE 00:14)
+        const br = burstSection.getBoundingClientRect();
+        const totalBurstScroll = Math.max(1, br.height - vh);
+        const bp = Math.max(0, Math.min(1, -br.top / totalBurstScroll));
+        const maxRadiusX = vw < 640 ? vw * 0.36 : Math.min(vw * 0.36, 460);
+        const maxRadiusY = vw < 640 ? vh * 0.31 : Math.min(vh * 0.35, 310);
+
+        burstCenter.style.transform = `scale(${(0.86 + bp * 0.18).toFixed(3)})`;
+        if (burstRing) {
+          burstRing.style.transform = `rotate(${(bp * 165).toFixed(1)}deg) scale(${(0.72 + bp * 0.38).toFixed(3)})`;
+          burstRing.style.opacity = String((0.25 + bp * 0.65).toFixed(2));
+        }
+        burstCards.forEach((card, i) => {
+          const deg = parseFloat(card.getAttribute('data-angle') || '0');
+          const rad = (deg * Math.PI) / 180;
+          const distFactor = 0.22 + bp * parseFloat(card.getAttribute('data-dist') || '1');
+          const tx = Math.cos(rad) * maxRadiusX * distFactor;
+          const ty = Math.sin(rad) * maxRadiusY * distFactor;
+          const rot = ((i % 2 === 0 ? 1 : -1) * (1 - bp) * 18) + (bp * (i - 2.5) * 4);
+          const scale = 0.45 + bp * 0.6;
+          card.style.opacity = String(Math.min(1, 0.18 + bp * 1.15).toFixed(3));
+          card.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        });
+
+        // 5. Floating Engraved Box with Progressive Shadow (Short #3AR9UDRYv_E)
+        const sr = shadowStage.getBoundingClientRect();
+        const sp = Math.max(0, Math.min(1, (vh - sr.top) / (vh * 1.05)));
+        const angle = (1 - sp) * -14;
+        const floatY = (1 - sp) * 64 - sp * 18;
+        progFloatCard.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg) scale(${(0.88 + sp * 0.14).toFixed(3)})`;
+        progShadowEl.style.transform = `translate3d(${((1 - sp) * 30).toFixed(1)}px, ${(floatY + 34).toFixed(1)}px, 0) scale(${(0.8 + sp * 0.25).toFixed(3)})`;
+      }
+
+      let rafRunning = false;
+      function onScroll() {
+        if (!rafRunning) {
+          rafRunning = true;
+          requestAnimationFrame(() => {
+            animateScroll();
+            rafRunning = false;
+          });
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', () => { sizeConfettiCanvas(); layoutFan(); animateScroll(); });
+
+
+      // ================= INTERACTIVE 3D CARD TILT + TOUCH SWIPE =================
+      let touchStartX = 0;
+      fanStage.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      fanStage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          fanActive = (fanActive + (dx < 0 ? 1 : -1) + fanItems.length) % fanItems.length;
+          layoutFan();
+        }
+      }, { passive: true });
+
+      function bindCardTilt() {
+        document.querySelectorAll('#catalog-grid article').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+            const gx = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+            const gy = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+            card.style.setProperty('--gx', gx + '%');
+            card.style.setProperty('--gy', gy + '%');
+            card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px) scale(1.015)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      const origRenderCatalog = renderCatalog;
+      renderCatalog = function () {
+        origRenderCatalog();
+        bindCardTilt();
+      };
+      bindCardTilt();
+
+      // Interactive sparkle ripple on clicking primary CTA / swatch buttons
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('button.swatch-btn, button.filter-pill, #fan-next-btn');
+        if (!btn) return;
+        const dot = document.createElement('span');
+        dot.style.cssText = 'position:fixed;width:8px;height:8px;border-radius:9999px;background:#C9A255;pointer-events:none;z-index:135;';
+        dot.style.left = e.clientX + 'px';
+        dot.style.top = e.clientY + 'px';
+        document.body.appendChild(dot);
+        dot.animate([
+          { transform: 'translate(-50%,-50%) scale(0.5)', opacity: 0.9 },
+          { transform: 'translate(-50%,-50%) scale(4.5)', opacity: 0 }
+        ], { duration: 480, easing: 'ease-out', fill: 'forwards' });
+        setTimeout(() => dot.remove(), 500);
+      });
+
+
+      // Escape key closes modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      // Rolling Count-Up Metrics (2019, 212K+, 3,300+)
+      function runCountUp(el) {
+        if (el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
+        const target = Number(el.getAttribute('data-countup') || '0');
+        const start = Number(el.getAttribute('data-start') || '0');
+        const suffix = el.getAttribute('data-suffix') || '';
+        const useComma = el.getAttribute('data-comma') === 'true';
+        if (prefersReducedMotion) {
+          el.textContent = (useComma ? target.toLocaleString('en-IN') : String(target)) + suffix;
+          return;
+        }
+        const dur = 1150;
+        const t0 = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = Math.round(start + (target - start) * eased);
+          el.textContent = (useComma ? val.toLocaleString('en-IN') : String(val)) + suffix;
+          if (p < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      const countObs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            runCountUp(en.target);
+            countObs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('[data-countup]').forEach(el => countObs.observe(el));
+
+
+      // ================= FILMSTRIP CLICK TO OPEN MODAL =================
+      document.querySelectorAll('#filmstrip-track .filmstrip-tile[data-open-id]').forEach(tile => {
+        tile.addEventListener('click', () => openModal(tile.getAttribute('data-open-id')));
+      });
+
+      // ================= SMOOTH CURSOR GOLD AURA & MAGNETIC BUTTONS =================
+      if (window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
+        let ax = window.innerWidth / 2, ay = window.innerHeight / 2;
+        let tx = ax, ty = ay;
+        window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+        function auraLoop() {
+          ax += (tx - ax) * 0.12;
+          ay += (ty - ay) * 0.12;
+          if (cursorAura) cursorAura.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          requestAnimationFrame(auraLoop);
+        }
+        requestAnimationFrame(auraLoop);
+
+        document.querySelectorAll('.mag-btn').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.24;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+        });
+      }
+
+      // Init
+      layoutFan();
+      renderCatalog();
+      updateQuote();
+      animateScroll();
+    })();
+  </script>
+</body>
+</html>
